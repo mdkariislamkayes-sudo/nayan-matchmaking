@@ -1,1142 +1,2082 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" id="htmlTag">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Rafiqul Electronics</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Nayan Matchmaking - Nikah & Profile Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
+        :root {
+            --forest-dark: #064e24;
+            --forest-main: #0c6b32;
+            --forest-light: #168a43;
+            --mint-bg: #eef7f0;
+            --soft-mint: #dcfce7;
+            --gold-accent: #d4af37;
+            --border-soft: #cbe4d3;
+            --text-dark: #1b2a20;
+            --text-muted: #52695a;
+            --peach-bg: #fff5ee;
+            --pink-search: #ec4899;
+        }
+
         * {
             box-sizing: border-box;
+        }
+
+        body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Arial, sans-serif;
-        }
-        body {
-            background-color: #eef3f8;
-            color: #0b1c3d;
-            line-height: 1.5;
-            padding-bottom: 60px;
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--text-dark);
+            background: var(--peach-bg);
+            min-height: 100vh;
         }
 
-        /* টপ বার */
-        .top-bar {
-            background-color: #061530;
-            color: #ffffff;
-            padding: 8px 4%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            flex-wrap: wrap;
-            gap: 10px;
+        body.dashboard-mode {
+            background: radial-gradient(circle at top left, #e2f3e7 0%, #f3faf5 45%, #dff0e4 100%);
         }
 
-        /* নেভিগেশন বার */
-        .navbar {
-            background-color: #ffffff;
-            padding: 12px 4%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 3px 10px rgba(7, 25, 54, 0.08);
-            flex-wrap: wrap;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .brand-logo {
+        /* ================= ল্যান্ডিং পেজ ================= */
+        #landingPage {
+            background: linear-gradient(180deg, #f3faf5 0%, #fffaf5 45%, #eef7f0 100%);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        .brand-title {
-            font-size: 22px;
-            font-weight: 800;
-            color: #0b2d6b;
-        }
-        .brand-title span {
-            color: #ff6a00;
-        }
-        .brand-sub {
-            font-size: 11px;
-            color: #0b2d6b;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-        .nav-links {
-            list-style: none;
+
+        .landing-nav {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
-            gap: 22px;
             align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid var(--border-soft);
+            position: sticky;
+            top: 0;
+            z-index: 150;
         }
-        .nav-links a {
-            text-decoration: none;
-            color: #0b1c3d;
-            font-weight: 600;
+
+        .landing-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--forest-dark);
+        }
+
+        .landing-logo i {
+            color: var(--forest-main);
+            font-size: 25px;
+        }
+
+        .landing-auth-btns {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-toggle-btn {
+            background: #fef9c3;
+            color: var(--forest-dark);
+            border: 1.5px solid var(--gold-accent);
+            padding: 7px 16px;
+            border-radius: 24px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-login-outline {
+            background: #ffffff;
+            color: var(--forest-dark);
+            border: 1.5px solid var(--forest-main);
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-signup-solid {
+            background: linear-gradient(135deg, var(--forest-main), var(--forest-dark));
+            color: #ffffff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(12, 107, 50, 0.25);
+        }
+
+        .landing-hero {
+            max-width: 1160px;
+            width: 100%;
+            margin: 24px auto 0 auto;
+            padding: 0 20px 28px 20px;
+            text-align: center;
+        }
+
+        .islamic-top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--soft-mint);
+            color: var(--forest-dark);
+            border: 1px solid var(--border-soft);
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .landing-hero h1 {
+            margin: 0 0 10px 0;
+            font-size: 36px;
+            color: var(--forest-dark);
+            line-height: 1.25;
+        }
+
+        .welcome-process-box {
+            max-width: 880px;
+            margin: 0 auto 22px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px 22px;
+            border-left: 5px solid var(--forest-main);
+            border-right: 1px solid var(--border-soft);
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+            box-shadow: 0 6px 18px rgba(12, 107, 50, 0.06);
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.65;
+            color: #24382b;
+        }
+
+        .hero-search-bar {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 28px rgba(12, 107, 50, 0.08);
+            border: 1px solid var(--border-soft);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) auto;
+            gap: 14px;
+            align-items: end;
+            max-width: 880px;
+            margin: 0 auto 26px auto;
+            text-align: left;
+        }
+
+        .search-col label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--forest-dark);
+            margin-bottom: 4px;
+        }
+
+        .search-col select,
+        .search-col input {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #b7d8c2;
+            border-radius: 8px;
+            font-family: inherit;
             font-size: 14px;
         }
-        .nav-links a.active-pill {
-            background-color: #1652f0;
+
+        .btn-pink-search {
+            background: linear-gradient(135deg, var(--forest-main), var(--forest-dark));
             color: #ffffff;
-            padding: 7px 16px;
-            border-radius: 20px;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-        .nav-actions {
+
+        /* হাদিস কার্ড সেকশন (আরবি + অনুবাদ + ব্যাখ্যা) */
+        .hadith-section-wrap {
+            max-width: 1160px;
+            width: 100%;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .hadith-section-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .hadith-section-header h2 {
+            margin: 0 0 4px 0;
+            color: var(--forest-dark);
+            font-size: 24px;
+        }
+
+        .hadith-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .hadith-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid var(--border-soft);
+            border-top: 4px solid var(--gold-accent);
+            box-shadow: 0 6px 18px rgba(12, 107, 50, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hadith-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            line-height: 1.9;
+            color: var(--forest-dark);
+            background: #f4fbf6;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: right;
+            direction: rtl;
+            border-right: 3px solid var(--forest-main);
+        }
+
+        .hadith-meaning {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .hadith-explanation {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #4b5563;
+            background: #fafafa;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px dashed #d1d5db;
+        }
+
+        .hadith-ref {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--forest-main);
+        }
+
+        /* ================= লগইন ও সাইন-আপ মোডাল ================= */
+        .auth-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 40, 20, 0.65);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .auth-modal-backdrop.open {
+            display: flex;
+        }
+
+        .auth-modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 780px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--forest-main);
+            position: relative;
+        }
+
+        .auth-modal-card.login-only {
+            max-width: 430px;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: #f3f4f6;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            color: #374151;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .auth-tab-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-soft);
+            background: #f9fafb;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--forest-main);
+            color: #ffffff;
+            border-color: var(--forest-main);
+        }
+
+        .photo-upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f4fbf6;
+            border: 2px dashed #52b788;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .photo-preview-circle {
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid var(--forest-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(12, 107, 50, 0.15);
+        }
+
+        .photo-preview-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--forest-main);
+            padding: 8px;
+        }
+
+        .photo-placeholder-content i {
+            font-size: 30px;
+            margin-bottom: 4px;
+        }
+
+        .photo-placeholder-content span {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .upload-badge-btn {
+            background: var(--forest-main);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .signup-section-title {
+            background: var(--soft-mint);
+            color: var(--forest-dark);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 16px 0 12px 0;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .lang-btn {
-            background-color: #f0f4fa;
-            color: #0b1c3d;
-            border: 1px solid #cbd6e8;
-            padding: 7px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .support-btn {
-            background: linear-gradient(90deg, #ff9900, #ff6a00);
-            border: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            color: #0b1c3d;
-        }
-        .menu-toggle-btn {
-            display: none;
-            background-color: #e6efff;
-            color: #0b2d6b;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-        }
-        .mobile-menu-drawer {
-            display: none;
-            background-color: #ffffff;
-            border-top: 1px solid #e4ebf5;
-            padding: 14px 4% 18px;
-            box-shadow: 0 8px 20px rgba(7, 25, 54, 0.12);
-            position: sticky;
-            top: 62px;
-            z-index: 99;
-        }
-        .mobile-menu-drawer.open {
-            display: block;
-        }
-        .mobile-drawer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .mobile-drawer-links a {
-            text-decoration: none;
-            color: #0b1c3d;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 6px 0;
-            display: block;
-            border-bottom: 1px solid #f0f4fa;
-        }
-        .mobile-drawer-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-        .mobile-drawer-info {
-            font-size: 12px;
-            color: #4a5b7a;
-            background-color: #f7faff;
-            padding: 10px;
-            border-radius: 8px;
-        }
 
-        /* হিরো ব্যানার */
-        .hero-section {
-            background: linear-gradient(135deg, #06193b 0%, #0b3d91 60%, #06193b 100%);
-            padding: 20px 4% 45px;
-        }
-        .hero-banner-img {
-            width: 100%;
-            max-height: 460px;
-            object-fit: cover;
-            border-radius: 14px;
-            display: block;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-        }
-
-        /* মেইন কন্টেন্ট এরিয়া */
-        .main-wrapper {
-            max-width: 1280px;
-            margin: -22px auto 0;
-            padding: 0 3%;
-        }
-        .section-card {
-            background-color: #ffffff;
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 6px 20px rgba(11, 28, 61, 0.07);
-            margin-bottom: 24px;
-        }
-
-        /* সার্ভিস হেডিং ও গ্রিড */
-        .section-header {
-            text-align: center;
-            margin-bottom: 22px;
-        }
-        .section-header h2 {
-            font-size: 28px;
-            font-weight: 800;
-            color: #0b1c3d;
-        }
-        .section-header h2 span {
-            color: #ff6a00;
-        }
-        .section-header p {
-            font-size: 14px;
-            color: #4a5b7a;
-            margin-top: 4px;
-        }
-        .services-grid {
+        .form-grid-2 {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 16px;
         }
-        .service-box {
-            background: #f7faff;
-            border: 1px solid #e1eaf7;
-            border-radius: 12px;
-            padding: 18px 12px;
-            text-align: center;
+
+        .form-group {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .service-box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 18px rgba(22, 82, 240, 0.12);
+
+        .form-group.full {
+            grid-column: 1 / -1;
         }
-        .service-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background-color: #e6efff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
-        .service-icon img {
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-            display: block;
-        }
-        .service-name {
-            font-size: 13px;
+
+        .form-group label {
+            font-size: 13.5px;
             font-weight: 700;
-            color: #0b1c3d;
+            color: #1f2937;
+            margin-bottom: 4px;
         }
-        .service-arrow {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background-color: #1652f0;
-            color: #ffffff;
-            font-size: 12px;
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        .radio-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+
+        .radio-row label {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
+            gap: 6px;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
         }
 
-        /* অ্যাবাউট ও ফিচার সেকশন */
-        .about-row {
-            display: grid;
-            grid-template-columns: 1.1fr 1.2fr 1.5fr;
-            gap: 18px;
-            align-items: stretch;
-        }
-        .shop-photo-box {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            min-height: 210px;
-            color: #ffffff;
-            display: flex;
+        /* ================= ড্যাশবোর্ড ================= */
+        #dashboardApp {
+            display: none;
             flex-direction: column;
-            justify-content: flex-end;
-            padding: 20px;
+            min-height: 100vh;
         }
-        .shop-photo-box img {
-            position: absolute;
-            inset: 0;
+
+        .top-nav {
+            background: #ffffff;
+            border-bottom: 2px solid var(--border-soft);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(6, 78, 36, 0.07);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            flex-wrap: wrap;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .brand-heart-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #15803d, #064e24);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .brand-titles .main-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--forest-dark);
+            line-height: 1.1;
+        }
+
+        .brand-titles .sub-title {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 22px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-item:hover {
+            background: var(--soft-mint);
+            color: var(--forest-main);
+        }
+
+        .nav-item.active {
+            background: var(--forest-main);
+            color: #ffffff;
+        }
+
+        .badge-count {
+            background: #e11d48;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+
+        .top-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .top-mini-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--soft-mint);
+            border: 1.5px solid var(--forest-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--forest-main);
+        }
+
+        .top-mini-avatar img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 0;
         }
-        .shop-photo-box::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(6, 22, 54, 0.15) 0%, rgba(6, 22, 54, 0.85) 100%);
-            z-index: 1;
+
+        .dashboard-shell {
+            max-width: 1360px;
+            width: 100%;
+            margin: 18px auto 24px auto;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 18px;
+            flex: 1;
         }
-        .shop-photo-box h4,
-        .shop-photo-box p {
-            position: relative;
-            z-index: 2;
-        }
-        .shop-photo-box h4 {
-            font-size: 19px;
-            margin-bottom: 4px;
-        }
-        .shop-photo-box p {
-            font-size: 12px;
-            color: #e6efff;
-        }
-        .about-text-box {
-            background-color: #f7faff;
-            border-radius: 14px;
-            padding: 20px;
+
+        .left-sidebar {
+            background: linear-gradient(180deg, #0b662f 0%, #064b22 55%, #043819 100%);
+            border-radius: 18px;
+            padding: 18px 14px;
+            color: #ffffff;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 22px rgba(6, 78, 36, 0.22);
+            height: fit-content;
+            position: sticky;
+            top: 76px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 108px;
+            height: 108px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            background: #e6f7ec;
+            border: 3px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--forest-main);
+            font-size: 40px;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cam-trigger-btn {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: #fff;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .sidebar-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 4px 0 6px 0;
+            text-align: center;
+        }
+
+        .premium-pill {
+            background: #14532d;
+            border: 1px solid #facc15;
+            color: #fef08a;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sidebar-menu {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .side-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e2f5e9;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
             justify-content: space-between;
         }
-        .about-text-box h3 {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0b1c3d;
+
+        .side-btn span.left-lbl {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .side-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .side-btn.active {
+            background: #dcfce7;
+            color: var(--forest-dark);
+            font-weight: 700;
+        }
+
+        .mosque-footer-art {
+            margin-top: 16px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 8px;
+        }
+
+        .main-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dash-section {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dash-section.active-section {
+            display: flex;
+        }
+
+        .top-row-grid {
+            display: grid;
+            grid-template-columns: 1fr 225px;
+            gap: 16px;
+        }
+
+        .profile-hero-card {
+            background: linear-gradient(110deg, rgba(220, 252, 231, 0.95) 0%, rgba(187, 247, 208, 0.9) 100%);
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .hero-portrait-box {
+            width: 140px;
+            height: 160px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: var(--forest-main);
+            font-size: 46px;
+        }
+
+        .hero-portrait-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .verified-side-card {
+            background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 18px;
+            padding: 18px 14px;
+            border: 1px solid var(--border-soft);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shield-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
             margin-bottom: 8px;
         }
-        .about-text-box h3 span {
-            color: #ff6a00;
-        }
-        .about-text-box p {
-            font-size: 13px;
-            color: #3d4f6e;
-            margin-bottom: 14px;
-        }
-        .learn-btn {
-            align-self: flex-start;
-            background-color: #07193b;
-            color: #ffffff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .features-panel {
-            background: linear-gradient(90deg, #061636, #0b2d6b);
-            border-radius: 14px;
-            padding: 20px 12px;
+
+        .middle-row-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            color: #ffffff;
-            text-align: center;
-        }
-        .feature-item {
-            padding: 6px 8px;
-            border-right: 1px solid rgba(255, 255, 255, 0.16);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .feature-item:last-child {
-            border-right: none;
-        }
-        .feature-icon {
-            font-size: 22px;
-            color: #ffb703;
-        }
-        .feature-label {
-            font-size: 12px;
-            font-weight: 600;
+            grid-template-columns: 1fr 270px;
+            gap: 16px;
+            align-items: start;
         }
 
-        /* ফিডব্যাক সেকশন */
-        .feedback-box textarea {
-            width: 100%;
-            height: 75px;
-            padding: 12px;
-            border: 1px solid #cdd8ea;
-            border-radius: 10px;
-            resize: none;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-        .submit-btn {
-            background: linear-gradient(90deg, #ff9900, #ff6a00);
-            color: #0b1c3d;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .reviews-list {
-            margin-top: 14px;
-            background-color: #f7faff;
-            padding: 12px;
-            border-radius: 10px;
-            max-height: 120px;
-            overflow-y: auto;
-        }
-        .review-entry {
-            font-size: 13px;
-            color: #2b3b57;
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-            border-bottom: 1px dashed #d4dfef;
-        }
-
-        /* নিচের স্ট্যাটাস ও কল বার */
-        .bottom-cta-bar {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            background-color: #061636;
-            color: #ffffff;
-            margin-top: 10px;
-        }
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 18px 24px;
-            align-items: center;
-            text-align: center;
-        }
-        .stat-num {
-            font-size: 22px;
-            font-weight: 800;
-            color: #ffb703;
-        }
-        .stat-label {
-            font-size: 12px;
-            color: #dce6f7;
-        }
-        .call-strip {
-            background: linear-gradient(90deg, #ffae00, #ff7b00);
-            color: #061636;
-            padding: 18px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .call-text-small {
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .call-numbers {
-            font-size: 15px;
-            font-weight: 800;
-        }
-        .contact-pill-btn {
-            background-color: #061636;
-            color: #ffffff;
-            border: none;
-            padding: 9px 18px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* পপআপ মডাল (সার্ভিস ও কল সিলেকশন) */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(6, 22, 54, 0.65);
-            z-index: 500;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .modal-backdrop.active {
-            display: flex;
-        }
-        .modal-card {
+        .info-card {
             background: #ffffff;
             border-radius: 16px;
-            max-width: 480px;
-            width: 100%;
-            padding: 24px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-            position: relative;
+            padding: 18px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 4px 14px rgba(12, 107, 50, 0.06);
         }
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            background: #f0f4fa;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            font-size: 16px;
-            cursor: pointer;
-            color: #0b1c3d;
+
+        .card-pill-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #0b662f, #15803d);
+            color: #ffffff;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
         }
-        .modal-title {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0b2d6b;
-            margin-bottom: 10px;
-            padding-right: 30px;
+
+        .personal-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 22px;
         }
-        .modal-categories {
+
+        .detail-row {
             display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .cat-chip {
-            background: #e6efff;
-            color: #0b2d6b;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 14px;
-        }
-        .modal-desc {
+            align-items: baseline;
             font-size: 14px;
-            color: #2b3b57;
-            margin-bottom: 16px;
+            line-height: 1.55;
         }
-        .call-choice-list {
+
+        .detail-row i.row-ico {
+            width: 22px;
+            color: var(--forest-main);
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            min-width: 122px;
+            font-weight: 600;
+        }
+
+        .detail-colon {
+            margin: 0 6px;
+            font-weight: 700;
+        }
+
+        .btn-green-solid {
+            background: linear-gradient(180deg, #15803d, #0b5c2b);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 22px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-green-outline {
+            background: #ffffff;
+            color: #0b5c2b;
+            border: 1.5px solid #15803d;
+            padding: 7px 16px;
+            border-radius: 22px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .bottom-three-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 0.95fr;
+            gap: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: #f7fcf8;
+            border: 1px solid #dcf0e2;
+            border-radius: 12px;
+            padding: 10px 4px;
+            cursor: pointer;
+        }
+
+        .stat-box i {
+            color: var(--forest-main);
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0b5c2b;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .match-item-card {
+            background: #f9fdf9;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .match-top-badge {
+            display: inline-block;
+            background: var(--soft-mint);
+            color: var(--forest-dark);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .push-box {
+            background: #f3fbf5;
+            border: 1px dashed var(--forest-main);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .chat-list {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 12px;
         }
-        .call-choice-btn {
+
+        .chat-item {
+            background: #f7fcf8;
+            border: 1px solid var(--border-soft);
+            padding: 12px 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .bottom-footer {
+            background: linear-gradient(90deg, #05441f 0%, #0a632d 50%, #05441f 100%);
+            color: #ffffff;
+            padding: 12px 26px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            text-decoration: none;
-            background: #0b2d6b;
-            color: #ffffff;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 15px;
-        }
-        .call-choice-btn:hover {
-            background: #1652f0;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13.5px;
         }
 
-        /* মোবাইল বটম নেভিগেশন */
-        .mobile-bottom-nav {
-            display: none;
-        }
-
-        /* রেসপন্সিভ নিয়ম */
-        @media (max-width: 1024px) {
-            .services-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .about-row {
+        @media (max-width: 1050px) {
+            .top-row-grid,
+            .middle-row-grid,
+            .bottom-three-grid,
+            .hadith-grid,
+            .matches-grid {
                 grid-template-columns: 1fr;
             }
-            .bottom-cta-bar {
+            .hero-search-bar {
                 grid-template-columns: 1fr;
             }
         }
-        @media (max-width: 640px) {
-            body {
-                padding-bottom: 72px;
+
+        @media (max-width: 820px) {
+            .dashboard-shell {
+                grid-template-columns: 1fr;
             }
-            .top-bar,
-            .navbar .nav-actions {
-                display: none;
+            .left-sidebar {
+                position: static;
             }
-            .menu-toggle-btn {
-                display: inline-flex;
-            }
-            .navbar {
-                padding: 10px 4%;
-                justify-content: space-between;
-                flex-wrap: nowrap;
-            }
-            .brand-title {
-                font-size: 19px;
-            }
-            .brand-sub {
-                font-size: 10px;
-            }
-            .nav-links {
-                display: none;
-            }
-            .hero-section {
-                padding: 12px 3% 28px;
-            }
-            .hero-banner-img {
-                max-height: 220px;
-                border-radius: 10px;
-            }
-            .section-card {
-                padding: 18px 14px;
-                border-radius: 12px;
-            }
-            .section-header h2 {
-                font-size: 22px;
-            }
-            .services-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-            .service-box {
-                padding: 12px 6px;
-                gap: 6px;
-            }
-            .service-icon {
-                width: 38px;
-                height: 38px;
-            }
-            .service-icon img {
-                width: 26px;
-                height: 26px;
-            }
-            .service-name {
-                font-size: 11px;
-            }
-            .shop-photo-box {
-                min-height: 170px;
-            }
-            .features-panel {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-            .feature-item {
-                border-right: none;
-            }
-            .stats-strip {
-                grid-template-columns: repeat(3, 1fr);
-                padding: 14px 8px;
-                gap: 6px;
-            }
-            .stat-num {
-                font-size: 17px;
-            }
-            .mobile-bottom-nav {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background-color: #061636;
-                border-top: 1px solid rgba(255, 255, 255, 0.14);
-                z-index: 200;
-                padding: 8px 0;
-                text-align: center;
-            }
-            .mobile-bottom-nav a {
-                color: #ffffff;
-                text-decoration: none;
-                font-size: 11px;
-                font-weight: 600;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 2px;
+            .personal-two-col,
+            .form-grid-2 {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- টপ বার -->
-    <div class="top-bar">
-        <div id="top-address"><i class="fa-solid fa-location-dot"></i> Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur</div>
-        <div id="top-contact"><i class="fa-solid fa-envelope"></i> mdrofiqulelectroncs@gmail.com &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490</div>
-    </div>
-
-    <!-- নেভিগেশন বার -->
-    <nav class="navbar">
-        <div class="brand-logo">
-            <div class="brand-title" id="brand-name">Rafiqul <span>Electronics</span></div>
-            <div class="brand-sub" id="brand-sub">POWERING YOUR LIFE</div>
-        </div>
-
-        <ul class="nav-links">
-            <li><a href="#hero" class="active-pill" id="nav-home"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li><a href="#services" id="nav-services">Services</a></li>
-            <li><a href="#about" id="nav-about">About</a></li>
-            <li><a href="#feedback" id="nav-contact">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-            <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> বাংলা</button>
-            <button type="button" class="support-btn" id="support-btn" onclick="openCallModal()"><i class="fa-solid fa-headset"></i> Get Support</button>
-        </div>
-
-        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </nav>
-
-    <!-- মোবাইল মেনু ড্রয়ার -->
-    <div class="mobile-menu-drawer" id="mobileMenuDrawer">
-        <ul class="mobile-drawer-links">
-            <li><a href="#hero" id="mob-link-home" onclick="closeMobileMenu()"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li><a href="#services" id="mob-link-services" onclick="closeMobileMenu()"><i class="fa-solid fa-screwdriver-wrench"></i> Services</a></li>
-            <li><a href="#about" id="mob-link-about" onclick="closeMobileMenu()"><i class="fa-solid fa-store"></i> About</a></li>
-            <li><a href="#feedback" id="mob-link-contact" onclick="closeMobileMenu()"><i class="fa-solid fa-envelope"></i> Contact &amp; Feedback</a></li>
-        </ul>
-        <div class="mobile-drawer-actions">
-            <button type="button" class="lang-btn" id="mobLangBtn" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> বাংলা</button>
-            <button type="button" class="support-btn" id="mobSupportBtn" onclick="openCallModal()"><i class="fa-solid fa-headset"></i> Get Support</button>
-        </div>
-        <div class="mobile-drawer-info" id="mobDrawerInfo">
-            Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>
-            01913-762340 | 01716-930490
-        </div>
-    </div>
-
-    <!-- হিরো ব্যানার -->
-    <section class="hero-section" id="hero">
-        <img id="hero-banner" class="hero-banner-img" src="banner-en.png" alt="Rafiqul Electronics Banner">
-    </section>
-
-    <!-- মূল কনটেন্ট -->
-    <div class="main-wrapper">
-
-        <!-- সার্ভিস সেকশন -->
-        <section class="section-card" id="services">
-            <div class="section-header">
-                <h2 id="services-heading">Our <span>Services</span></h2>
-                <p id="services-sub">Complete Electrical Solutions Under One Roof</p>
+    <!-- ================= ১. ল্যান্ডিং পেজ ================= -->
+    <div id="landingPage">
+        <header class="landing-nav">
+            <div class="landing-logo">
+                <i class="fa-solid fa-heart-circle-check"></i>
+                <span>Nayan Matchmaking</span>
             </div>
 
-            <div class="services-grid" id="services-grid"></div>
-        </section>
+            <div class="landing-auth-btns">
+                <button class="lang-toggle-btn" id="landingLangBtn" onclick="toggleSiteLanguage()">
+                    <i class="fa-solid fa-language"></i> English
+                </button>
+                <button class="btn-login-outline" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-key"></i>
+                    <span data-bn="পিন দিয়ে লগইন" data-en="Login with PIN">পিন দিয়ে লগইন</span>
+                </button>
+                <button class="btn-signup-solid" onclick="openAuthModal('signup')">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span data-bn="নতুন অ্যাকাউন্ট" data-en="Create Account">নতুন অ্যাকাউন্ট</span>
+                </button>
+            </div>
+        </header>
 
-        <!-- অ্যাবাউট ও ফিচার সেকশন -->
-        <section class="section-card" id="about">
-            <div class="about-row">
-                <div class="shop-photo-box">
-                    <img src="Shop-front.png" alt="Rafiqul Electronics Shop">
-                    <h4 id="store-card-title">Rafiqul Electronics</h4>
-                    <p id="store-card-desc">Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur</p>
-                </div>
+        <section class="landing-hero">
+            <div class="islamic-top-badge">
+                <i class="fa-solid fa-moon"></i>
+                <span data-bn="শরিয়াহ ও পারিবারিক সম্মতিতে হালাল জীবনসঙ্গী খোঁজার মাধ্যম" data-en="A Modest & Family-Guided Platform for Halal Nikah">শরিয়াহ ও পারিবারিক সম্মতিতে হালাল জীবনসঙ্গী খোঁজার মাধ্যম</span>
+            </div>
 
-                <div class="about-text-box">
-                    <div>
-                        <h3 id="about-heading">About <span>Rafiqul Electronics</span></h3>
-                        <p id="about-desc">We are committed to providing high-quality electrical products and professional service. With years of experience, we ensure the best solution for your home and business.</p>
-                    </div>
-                    <button type="button" class="learn-btn" id="learn-more-btn" onclick="scrollToContact()">Learn More <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
+            <h1 data-bn="আপনার পছন্দের দ্বীনদার ও মানানসই জীবনসঙ্গী খুঁজুন" data-en="Find a Righteous & Compatible Life Partner">আপনার পছন্দের দ্বীনদার ও মানানসই জীবনসঙ্গী খুঁজুন</h1>
 
-                <div class="features-panel">
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                        <div class="feature-label" id="feat-1">Trusted Service</div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-                        <div class="feature-label" id="feat-2">Fast Service</div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-gears"></i></div>
-                        <div class="feature-label" id="feat-3">Expert Team</div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
-                        <div class="feature-label" id="feat-4">24/7 Support</div>
-                    </div>
+            <div class="welcome-process-box">
+                <strong style="color: var(--forest-dark); display: block; margin-bottom: 4px;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span data-bn="আমাদের কার্যপ্রণালী:" data-en="How Our Matching Works:">আমাদের কার্যপ্রণালী:</span>
+                </strong>
+                <span data-bn="আমরা আপনার প্রয়োজনীয় তথ্য গ্রহণ করি এবং আপনার পছন্দ, দ্বীনদারিতা ও পারিবারিক সামঞ্জস্য অনুযায়ী উপযুক্ত পাত্র বা পাত্রীর তথ্য উপস্থাপন করি। উভয় পক্ষের প্রাথমিক সম্মতির পর শালীনতার সাথে পরিচিতি ও যোগাযোগের সুযোগ তৈরি হয়।" data-en="We collect your essential details and present compatible partner profiles based on your preferences, religious values, and family alignment. Once both sides express initial interest, respectful communication is facilitated.">
+                    আমরা আপনার প্রয়োজনীয় তথ্য গ্রহণ করি এবং আপনার পছন্দ, দ্বীনদারিতা ও পারিবারিক সামঞ্জস্য অনুযায়ী উপযুক্ত পাত্র বা পাত্রীর তথ্য উপস্থাপন করি। উভয় পক্ষের প্রাথমিক সম্মতির পর শালীনতার সাথে পরিচিতি ও যোগাযোগের সুযোগ তৈরি হয়।
+                </span>
+            </div>
+
+            <div class="hero-search-bar">
+                <div class="search-col">
+                    <label data-bn="কাকে খুঁজছেন?" data-en="Looking For">কাকে খুঁজছেন?</label>
+                    <select>
+                        <option data-bn="পাত্রী (Female)" data-en="Bride (Female)">পাত্রী (Female)</option>
+                        <option data-bn="পাত্র (Male)" data-en="Groom (Male)">পাত্র (Male)</option>
+                    </select>
                 </div>
+                <div class="search-col">
+                    <label data-bn="বৈবাহিক অবস্থা" data-en="Marital Status">বৈবাহিক অবস্থা</label>
+                    <select>
+                        <option data-bn="অবিবাহিত" data-en="Unmarried">অবিবাহিত</option>
+                        <option data-bn="তালাকপ্রাপ্ত" data-en="Divorced">তালাকপ্রাপ্ত</option>
+                    </select>
+                </div>
+                <div class="search-col">
+                    <label data-bn="অবস্থান" data-en="Location">অবস্থান</label>
+                    <input type="text" placeholder="যেমন: ঢাকা, ময়মনসিংহ...">
+                </div>
+                <button class="btn-pink-search" onclick="openAuthModal('signup')">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span data-bn="শুরু করুন" data-en="Start">শুরু করুন</span>
+                </button>
             </div>
         </section>
 
-        <!-- ফিডব্যাক ও রিভিউ সেকশন -->
-        <section class="section-card feedback-box" id="feedback">
-            <h3 id="feedback-heading" style="margin-bottom: 10px; font-size: 18px;">Give your valuable feedback:</h3>
-            <form action="https://formsubmit.co/mdrofiqulelectroncs@gmail.com" method="POST" onsubmit="saveReviewLocally()">
-                <textarea id="feedback-input" name="message" placeholder="Write your feedback here..." required></textarea>
-                <button type="submit" class="submit-btn" id="submit-btn-text">Send Feedback</button>
+        <!-- হাদিস সেকশন: আরবি + বাংলা/ইংরেজি অনুবাদ + ব্যাখ্যা -->
+        <section class="hadith-section-wrap">
+            <div class="hadith-section-header">
+                <h2>
+                    <i class="fa-solid fa-book-open" style="color: var(--gold-accent);"></i>
+                    <span data-bn="বিবাহ ও পারিবারিক জীবন সম্পর্কিত হাদিস" data-en="Hadith on Marriage & Family Life">বিবাহ ও পারিবারিক জীবন সম্পর্কিত হাদিস</span>
+                </h2>
+            </div>
+
+            <div class="hadith-grid">
+                <!-- হাদিস ১ -->
+                <article class="hadith-card">
+                    <div class="hadith-arabic">النِّكَاحُ مِنْ سُنَّتِي فَمَنْ لَمْ يَعْمَلْ بِسُنَّتِي فَلَيْسَ مِنِّي</div>
+                    <div class="hadith-meaning" data-bn="অর্থ: “বিবাহ আমার সুন্নত। যে ব্যক্তি আমার সুন্নত অনুযায়ী আমল করবে না, সে আমার দলভুক্ত নয়।”" data-en="Translation: “Marriage is my tradition; whoever turns away from my tradition is not from me.”">
+                        অর্থ: “বিবাহ আমার সুন্নত। যে ব্যক্তি আমার সুন্নত অনুযায়ী আমল করবে না, সে আমার দলভুক্ত নয়।”
+                    </div>
+                    <div class="hadith-explanation" data-bn="ব্যাখ্যা: বিবাহ কেবল সামাজিক রীতি নয়, বরং রাসুলুল্লাহ (সা.)-এর অনুসৃত সুন্নত। এটি পবিত্রতা রক্ষা ও দায়িত্বশীল পারিবারিক জীবন গঠনের উত্তম পথ।" data-en="Explanation: Nikah is not merely a social custom, but a beloved Sunnah that preserves chastity and builds a responsible household.">
+                        ব্যাখ্যা: বিবাহ কেবল সামাজিক রীতি নয়, বরং রাসুলুল্লাহ (সা.)-এর অনুসৃত সুন্নত। এটি পবিত্রতা রক্ষা ও দায়িত্বশীল পারিবারিক জীবন গঠনের উত্তম পথ।
+                    </div>
+                    <div class="hadith-ref">সুনানে ইবনে মাজাহ</div>
+                </article>
+
+                <!-- হাদিস ২ -->
+                <article class="hadith-card">
+                    <div class="hadith-arabic">إِذَا تَزَوَّجَ الْعَبْدُ فَقَدِ اسْتَكْمَلَ نِصْفَ الدِّينِ</div>
+                    <div class="hadith-meaning" data-bn="অর্থ: “বান্দা যখন বিবাহ করে, তখন সে তার অর্ধেক দ্বীন পূর্ণ করে।”" data-en="Translation: “When a person marries, they have completed half of their religion.”">
+                        অর্থ: “বান্দা যখন বিবাহ করে, তখন সে তার অর্ধেক দ্বীন পূর্ণ করে।”
+                    </div>
+                    <div class="hadith-explanation" data-bn="ব্যাখ্যা: বিবাহ মানুষকে চারিত্রিক সংযম, পারস্পরিক সহানুভূতি ও আমানতদারিতার চর্চায় সাহায্য করে—যা দ্বীনের অনেক বড় একটি অংশ রক্ষা করে।" data-en="Explanation: Marriage nurtures moral restraint, mutual compassion, and trust—safeguarding a major part of one's faith.">
+                        ব্যাখ্যা: বিবাহ মানুষকে চারিত্রিক সংযম, পারস্পরিক সহানুভূতি ও আমানতদারিতার চর্চায় সাহায্য করে—যা দ্বীনের অনেক বড় একটি অংশ রক্ষা করে।
+                    </div>
+                    <div class="hadith-ref">শুআবুল ঈমান (বায়হাকী)</div>
+                </article>
+
+                <!-- হাদিস ৩ -->
+                <article class="hadith-card">
+                    <div class="hadith-arabic">خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ وَأَنَا خَيْرُكُمْ لِأَهْلِي</div>
+                    <div class="hadith-meaning" data-bn="অর্থ: “তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে তার পরিবারের কাছে উত্তম; আর আমি আমার পরিবারের কাছে সর্বোত্তম।”" data-en="Translation: “The best of you are those who are best to their families, and I am the best of you to my family.”">
+                        অর্থ: “তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে তার পরিবারের কাছে উত্তম; আর আমি আমার পরিবারের কাছে সর্বোত্তম।”
+                    </div>
+                    <div class="hadith-explanation" data-bn="ব্যাখ্যা: সুন্দর দাম্পত্য জীবনের মূল ভিত্তি হলো বিনয়, সম্মান ও সদাচরণ। পরিবারের সাথে উত্তম আচরণ প্রকৃত তাকওয়া ও চরিত্রের পরিচায়ক।" data-en="Explanation: Kindness, respect, and gentle conduct toward one's spouse and family are the true mark of good character.">
+                        ব্যাখ্যা: সুন্দর দাম্পত্য জীবনের মূল ভিত্তি হলো বিনয়, সম্মান ও সদাচরণ। পরিবারের সাথে উত্তম আচরণ প্রকৃত তাকওয়া ও চরিত্রের পরিচায়ক।
+                    </div>
+                    <div class="hadith-ref">সুনানে তিরমিজি</div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= ২. লগইন ও ক্রিয়েট অ্যাকাউন্ট মোডাল ================= -->
+    <div class="auth-modal-backdrop" id="authModal">
+        <div class="auth-modal-card" id="authModalCard">
+            <button class="modal-close-btn" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn" id="tabLoginBtn" onclick="switchAuthTab('login')">
+                    <i class="fa-solid fa-key"></i> পিন দিয়ে লগইন (Login)
+                </button>
+                <button class="auth-tab-btn active" id="tabSignupBtn" onclick="switchAuthTab('signup')">
+                    <i class="fa-solid fa-user-plus"></i> নতুন অ্যাকাউন্ট তৈরি (Sign Up)
+                </button>
+            </div>
+
+            <form id="loginForm" style="display: none;" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>ইমেইল বা মোবাইল নম্বর *</label>
+                    <input type="text" id="loginIdentifier" placeholder="নিবন্ধিত ইমেইল বা ফোন নম্বর দিন" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>লগইন পিন (PIN) *</label>
+                    <input type="password" id="loginPin" maxlength="6" placeholder="আপনার লগইন পিন লিখুন" required>
+                </div>
+                <button type="submit" class="btn-green-solid" style="width: 100%; justify-content: center; padding: 11px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
+                </button>
             </form>
 
-            <h4 id="recent-reviews-title" style="font-size: 14px; margin-top: 16px; color: #0b1c3d;">Customer Reviews:</h4>
-            <div class="reviews-list" id="reviewsContainer">
-                <div class="review-entry">"Great service!" - Customer</div>
-            </div>
-        </section>
+            <form id="signupForm" onsubmit="handleSignupSubmit(event)">
+                <label class="photo-upload-box" for="signupPhotoInput">
+                    <div class="photo-preview-circle">
+                        <img id="signupPhotoPreview" alt="Profile Preview">
+                        <div class="photo-placeholder-content" id="signupPhotoPlaceholder">
+                            <i class="fa-solid fa-camera-retro"></i>
+                            <span>ছবির জায়গা খালি<br>ছবি যোগ করুন</span>
+                        </div>
+                    </div>
+                    <span class="upload-badge-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> প্রোফাইল ছবি আপলোড করুন (লাইভ প্রিভিউ)
+                    </span>
+                    <input type="file" id="signupPhotoInput" accept="image/*" style="display: none;" onchange="previewUploadedPhoto(event, 'signupPhotoPreview', 'signupPhotoPlaceholder')">
+                </label>
 
+                <div class="signup-section-title"><i class="fa-solid fa-shield-halved"></i> অ্যাকাউন্ট ও লগইন পিন</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>ইমেইল ঠিকানা *</label>
+                        <input type="email" id="regEmail" placeholder="example@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>নতুন লগইন পিন সেট করুন *</label>
+                        <input type="password" id="regPin" maxlength="6" placeholder="যেমন: 1234" required>
+                    </div>
+                </div>
+
+                <div class="signup-section-title"><i class="fa-solid fa-user"></i> ব্যক্তিগত তথ্য</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>পুরো নাম *</label>
+                        <input type="text" id="regName" placeholder="আপনার পুরো নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>পেশা *</label>
+                        <input type="text" id="regProfession" placeholder="যেমন: সফটওয়্যার ইঞ্জিনিয়ার" required>
+                    </div>
+                    <div class="form-group">
+                        <label>বয়স *</label>
+                        <input type="text" id="regAge" placeholder="যেমন: ২৮ বছর" required>
+                    </div>
+                    <div class="form-group">
+                        <label>শিক্ষাগত যোগ্যতা *</label>
+                        <input type="text" id="regEducation" placeholder="যেমন: বি.এসসি." required>
+                    </div>
+                    <div class="form-group">
+                        <label>লিঙ্গ *</label>
+                        <select id="regGender">
+                            <option value="পুরুষ">পুরুষ</option>
+                            <option value="মহিলা">মহিলা</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>মাসিক আয় *</label>
+                        <input type="text" id="regIncome" placeholder="যেমন: ৳ ৫০,০০০+" required>
+                    </div>
+                    <div class="form-group">
+                        <label>উচ্চতা *</label>
+                        <input type="text" id="regHeight" placeholder="যেমন: ৫ ফুট ৮ ইঞ্চি" required>
+                    </div>
+                    <div class="form-group">
+                        <label>রক্তের গ্রুপ *</label>
+                        <input type="text" id="regBlood" placeholder="যেমন: বি+" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ধর্ম *</label>
+                        <input type="text" id="regReligion" value="ইসলাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label>জাতীয়তা *</label>
+                        <input type="text" id="regNationality" value="বাংলাদেশি" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>বর্তমান ঠিকানা *</label>
+                        <input type="text" id="regAddress" placeholder="যেমন: ঢাকা, বাংলাদেশ" required>
+                    </div>
+                </div>
+
+                <div class="signup-section-title"><i class="fa-solid fa-house-user"></i> পারিবারিক তথ্য ও ভাই-বোন</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>বাবার নাম *</label>
+                        <input type="text" id="regFather" placeholder="বাবার পুরো নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label>মায়ের নাম *</label>
+                        <input type="text" id="regMother" placeholder="মায়ের পুরো নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label>তোমার ভাই কয়জন? *</label>
+                        <input type="number" id="regBrothers" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>বোন কতজন? *</label>
+                        <input type="number" id="regSisters" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>পারিবারিক অবস্থা *</label>
+                        <select id="regFamilyStatus">
+                            <option value="মধ্যবিত্ত">মধ্যবিত্ত</option>
+                            <option value="উচ্চ মধ্যবিত্ত">উচ্চ মধ্যবিত্ত</option>
+                            <option value="উচ্চবিত্ত">উচ্চবিত্ত</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>যোগাযোগ নম্বর *</label>
+                        <input type="text" id="regPhone" placeholder="017XX-XXXXXX" required>
+                    </div>
+                </div>
+
+                <div class="signup-section-title"><i class="fa-solid fa-ring"></i> পূর্বের বিবাহ সংক্রান্ত তথ্য ও নিজের সম্পর্কে</div>
+                <div class="form-grid-2">
+                    <div class="form-group full">
+                        <label>তোমার কি আগে বিবাহ হয়েছিল কিনা? *</label>
+                        <div class="radio-row">
+                            <label><input type="radio" name="prevMarriage" value="হ্যাঁ" onchange="toggleMarriageNote()"> হ্যাঁ</label>
+                            <label><input type="radio" name="prevMarriage" value="না" checked onchange="toggleMarriageNote()"> না</label>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label>বিবাহ সংক্রান্ত বিস্তারিত উল্লেখ করুন *</label>
+                        <input type="text" id="regMarriageNote" value="আগে কোনো বিবাহ হয়নি (অবিবাহিত)" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>আমার সম্পর্কে বিস্তারিত *</label>
+                        <textarea id="regAbout" rows="3" placeholder="নিজের সম্পর্কে ও জীবনসঙ্গী সম্পর্কে প্রত্যাশা লিখুন..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-green-solid" style="width: 100%; justify-content: center; padding: 12px; margin-top: 16px;">
+                    <i class="fa-solid fa-circle-check"></i> অ্যাকাউন্ট তৈরি করুন ও ড্যাশবোর্ডে প্রবেশ করুন
+                </button>
+            </form>
+        </div>
     </div>
 
-    <!-- নিচের স্ট্যাটাস ও কল বার -->
-    <footer class="bottom-cta-bar">
-        <div class="stats-strip">
-            <div>
-                <div class="stat-num">10K+</div>
-                <div class="stat-label" id="stat-1">Happy Customers</div>
+    <!-- ================= ৩. লগইনের পরের প্রোফাইল ড্যাশবোর্ড ================= -->
+    <div id="dashboardApp">
+        <header class="top-nav">
+            <div class="brand-box" onclick="showDashSection('secProfile')">
+                <div class="brand-heart-logo"><i class="fa-solid fa-heart"></i></div>
+                <div class="brand-titles">
+                    <div class="main-title">Nayan Matchmaking</div>
+                    <div class="sub-title">জীবনের সঙ্গী খুঁজে নিন</div>
+                </div>
             </div>
-            <div>
-                <div class="stat-num">5+</div>
-                <div class="stat-label" id="stat-2">Years Experience</div>
+
+            <nav class="nav-links">
+                <button class="nav-item" id="topHomeBtn" onclick="showDashSection('secProfile')">
+                    <i class="fa-solid fa-house"></i> হোম
+                </button>
+                <button class="nav-item" id="topMatchBtn" onclick="showDashSection('secMatches')">
+                    <i class="fa-solid fa-heart"></i> ম্যাচ খুঁজুন
+                </button>
+                <button class="nav-item active" id="topProfileBtn" onclick="showDashSection('secProfile')">
+                    <i class="fa-solid fa-user"></i> আমার প্রোফাইল
+                </button>
+                <button class="nav-item" id="topMsgBtn" onclick="showDashSection('secMessages')">
+                    <i class="fa-solid fa-envelope"></i> বার্তা <span class="badge-count" id="topMsgBadge">0</span>
+                </button>
+                <button class="nav-item" id="topSettingsBtn" onclick="showDashSection('secSettings')">
+                    <i class="fa-solid fa-gear"></i> সেটিংস
+                </button>
+            </nav>
+
+            <div class="top-right-controls">
+                <div class="top-mini-avatar" id="topMiniAvatarBox">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <button class="btn-green-outline" onclick="logoutUser()">
+                    <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+                </button>
             </div>
-            <div>
-                <div class="stat-num">100%</div>
-                <div class="stat-label" id="stat-3">Satisfaction</div>
-            </div>
+        </header>
+
+        <div class="dashboard-shell">
+            <aside class="left-sidebar">
+                <div class="avatar-wrapper">
+                    <i class="fa-solid fa-user-tie" id="sideAvatarFallback"></i>
+                    <img id="sideAvatarImg" style="display: none;" alt="User Avatar">
+                    <button class="cam-trigger-btn" title="ছবি পরিবর্তন করুন" onclick="showDashSection('secEditProfile')">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+
+                <div class="sidebar-name" id="sideUserName">-</div>
+                <div class="premium-pill"><i class="fa-solid fa-crown"></i> প্রিমিয়াম সদস্য</div>
+
+                <div class="sidebar-menu">
+                    <button class="side-btn active" id="sideDashBtn" onclick="showDashSection('secProfile')">
+                        <span class="left-lbl"><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span>
+                    </button>
+                    <button class="side-btn" id="sideBiodataBtn" onclick="showDashSection('secBiodata')">
+                        <span class="left-lbl"><i class="fa-solid fa-file-lines"></i> আমার বায়োডাটা</span>
+                    </button>
+                    <button class="side-btn" id="sideEditBtn" onclick="showDashSection('secEditProfile')">
+                        <span class="left-lbl"><i class="fa-solid fa-pen-to-square"></i> প্রোফাইল সম্পাদনা</span>
+                    </button>
+                    <button class="side-btn" id="sideMatchesBtn" onclick="showDashSection('secMatches')">
+                        <span class="left-lbl"><i class="fa-solid fa-heart"></i> আমার ম্যাচসমূহ</span>
+                        <span class="badge-count" id="sideMatchBadge">0</span>
+                    </button>
+                    <button class="side-btn" id="sideMsgBtn" onclick="showDashSection('secMessages')">
+                        <span class="left-lbl"><i class="fa-solid fa-envelope"></i> বার্তা</span>
+                        <span class="badge-count" id="sideMsgBadge">0</span>
+                    </button>
+                    <button class="side-btn" id="sideSettingsBtn" onclick="showDashSection('secSettings')">
+                        <span class="left-lbl"><i class="fa-solid fa-gear"></i> সেটিংস</span>
+                    </button>
+                    <button class="side-btn" onclick="logoutUser()">
+                        <span class="left-lbl"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</span>
+                    </button>
+                </div>
+
+                <div class="mosque-footer-art">
+                    <div style="font-size: 22px; color: #facc15; margin-bottom: 4px;">
+                        <i class="fa-solid fa-moon"></i> <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div style="font-size: 14px; font-weight: 700;">সুন্দর জীবনের সঙ্গী হোন</div>
+                </div>
+            </aside>
+
+            <main class="main-content-area">
+                <div id="secProfile" class="dash-section active-section">
+                    <div class="top-row-grid">
+                        <section class="profile-hero-card">
+                            <div class="hero-portrait-box">
+                                <i class="fa-solid fa-user-tie" id="heroPortraitFallback"></i>
+                                <img id="heroPortraitImg" style="display: none;" alt="Profile Portrait">
+                            </div>
+                            <div>
+                                <h2 style="margin: 0 0 4px 0; font-size: 25px; display: flex; align-items: center; gap: 8px;">
+                                    <span id="heroUserName">-</span>
+                                    <i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 20px;"></i>
+                                </h2>
+                                <div style="font-weight: 700; color: #14532d; margin-bottom: 6px;">
+                                    <i class="fa-solid fa-crown" style="color: #eab308;"></i> প্রিমিয়াম সদস্য
+                                </div>
+                                <p id="heroMarriageStatusText" style="margin: 0 0 12px 0; font-weight: 600;"></p>
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                    <button class="btn-green-solid" onclick="showDashSection('secMessages')">
+                                        <i class="fa-solid fa-comment-dots"></i> বার্তা দেখুন
+                                    </button>
+                                    <button class="btn-green-outline" onclick="showDashSection('secEditProfile')">
+                                        <i class="fa-solid fa-pen"></i> তথ্য এডিট করুন
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <aside class="verified-side-card">
+                            <div class="shield-circle"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h4 style="margin: 0 0 4px 0; color: #0b5c2b;">প্রোফাইল যাচাইকৃত</h4>
+                            <p style="margin: 0; font-size: 13px;">আপনার প্রোফাইল যাচাই করা হয়েছে।</p>
+                        </aside>
+                    </div>
+
+                    <div class="middle-row-grid">
+                        <section class="info-card">
+                            <div class="card-pill-header"><i class="fa-solid fa-user"></i> ব্যক্তিগত তথ্য</div>
+                            <div class="personal-two-col">
+                                <div class="detail-row"><i class="fa-solid fa-user row-ico"></i><span class="detail-label">পুরো নাম</span><span class="detail-colon">:</span><span id="viewName">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-briefcase row-ico"></i><span class="detail-label">পেশা</span><span class="detail-colon">:</span><span id="viewProfession">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-calendar-days row-ico"></i><span class="detail-label">বয়স</span><span class="detail-colon">:</span><span id="viewAge">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-graduation-cap row-ico"></i><span class="detail-label">শিক্ষাগত যোগ্যতা</span><span class="detail-colon">:</span><span id="viewEducation">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-venus-mars row-ico"></i><span class="detail-label">লিঙ্গ</span><span class="detail-colon">:</span><span id="viewGender">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-bangladeshi-taka-sign row-ico"></i><span class="detail-label">মাসিক আয়</span><span class="detail-colon">:</span><span id="viewIncome">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-ring row-ico"></i><span class="detail-label">আগে বিবাহ?</span><span class="detail-colon">:</span><span id="viewPrevMarriage">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-mosque row-ico"></i><span class="detail-label">ধর্ম</span><span class="detail-colon">:</span><span id="viewReligion">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-ruler-vertical row-ico"></i><span class="detail-label">উচ্চতা</span><span class="detail-colon">:</span><span id="viewHeight">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-droplet row-ico"></i><span class="detail-label">রক্তের গ্রুপ</span><span class="detail-colon">:</span><span id="viewBlood">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-location-dot row-ico"></i><span class="detail-label">বর্তমান ঠিকানা</span><span class="detail-colon">:</span><span id="viewAddress">-</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-note-sticky row-ico"></i><span class="detail-label">বিবাহের বিবরণ</span><span class="detail-colon">:</span><span id="viewMarriageNote">-</span></div>
+                            </div>
+                        </section>
+
+                        <aside class="info-card">
+                            <h3 style="margin: 0 0 6px 0; color: #0b5c2b; font-size: 16.5px;">
+                                <i class="fa-solid fa-heart" style="color: #e11d48;"></i> ম্যাচ খুঁজুন
+                            </h3>
+                            <p style="margin: 0 0 10px 0; font-size: 13px; color: #52695a;">আপনার সাথে মানানসই ম্যাচ দেখতে নিচে ক্লিক করুন।</p>
+                            <button class="btn-green-solid" style="width: 100%; justify-content: center;" onclick="showDashSection('secMatches')">
+                                <i class="fa-solid fa-users"></i> আমার ম্যাচসমূহ দেখুন
+                            </button>
+                        </aside>
+                    </div>
+
+                    <div class="bottom-three-grid">
+                        <section class="info-card">
+                            <div class="card-pill-header"><i class="fa-solid fa-house-chimney"></i> পারিবারিক তথ্য</div>
+                            <div class="detail-row"><span class="detail-label">বাবার নাম</span><span class="detail-colon">:</span><span id="viewFather">-</span></div>
+                            <div class="detail-row"><span class="detail-label">মায়ের নাম</span><span class="detail-colon">:</span><span id="viewMother">-</span></div>
+                            <div class="detail-row"><span class="detail-label">ভাইয়ের সংখ্যা</span><span class="detail-colon">:</span><span id="viewBrothers">-</span></div>
+                            <div class="detail-row"><span class="detail-label">বোনের সংখ্যা</span><span class="detail-colon">:</span><span id="viewSisters">-</span></div>
+                            <div class="detail-row"><span class="detail-label">পারিবারিক অবস্থা</span><span class="detail-colon">:</span><span id="viewFamilyStatus">-</span></div>
+                            <div class="detail-row"><span class="detail-label">যোগাযোগ নং</span><span class="detail-colon">:</span><span id="viewPhone">-</span></div>
+                        </section>
+
+                        <section class="info-card">
+                            <div class="card-pill-header"><i class="fa-solid fa-address-card"></i> আমার সম্পর্কে</div>
+                            <p id="viewAbout" style="margin: 0 0 12px 0; font-size: 13.5px; line-height: 1.55;">-</p>
+                            <button class="btn-green-solid" style="padding: 6px 14px; font-size: 13px;" onclick="showDashSection('secBiodata')">
+                                <i class="fa-solid fa-file-lines"></i> বায়োডাটা ভিউ
+                            </button>
+                        </section>
+
+                        <section class="info-card">
+                            <div style="font-weight: 700; color: #0b5c2b; margin-bottom: 10px;">
+                                <i class="fa-solid fa-chart-column"></i> আমার পরিসংখ্যান
+                            </div>
+                            <div class="stats-grid">
+                                <div class="stat-box" onclick="showDashSection('secMatches')">
+                                    <i class="fa-solid fa-users"></i>
+                                    <div style="font-size:12px;">ম্যাচ</div>
+                                    <div class="stat-num" id="statMatchesCount">0</div>
+                                </div>
+                                <div class="stat-box" onclick="showDashSection('secMessages')">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <div style="font-size:12px;">বার্তা</div>
+                                    <div class="stat-num" id="statMessagesCount">0</div>
+                                </div>
+                                <div class="stat-box" onclick="showDashSection('secEditProfile')">
+                                    <i class="fa-solid fa-pen"></i>
+                                    <div style="font-size:12px;">এডিট</div>
+                                    <div class="stat-num"><i class="fa-solid fa-check" style="font-size:15px;"></i></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div id="secBiodata" class="dash-section">
+                    <div class="info-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                            <div class="card-pill-header" style="margin: 0;"><i class="fa-solid fa-file-lines"></i> আমার সম্পূর্ণ বায়োডাটা</div>
+                            <button class="btn-green-solid" onclick="window.print()"><i class="fa-solid fa-print"></i> প্রিন্ট করুন</button>
+                        </div>
+                        <div id="biodataFullText" style="background: #f7fcf8; padding: 16px; border-radius: 12px; border: 1px solid var(--border-soft); line-height: 1.85;"></div>
+                    </div>
+                </div>
+
+                <div id="secEditProfile" class="dash-section">
+                    <div class="info-card">
+                        <div class="card-pill-header"><i class="fa-solid fa-pen-to-square"></i> প্রোফাইল তথ্য ও ছবি সম্পাদনা</div>
+                        <form onsubmit="handleEditProfileSubmit(event)">
+                            <label class="photo-upload-box" for="editPhotoInput">
+                                <div class="photo-preview-circle">
+                                    <img id="editPhotoPreview" alt="Edit Preview">
+                                    <div class="photo-placeholder-content" id="editPhotoPlaceholder">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span>নতুন ছবি<br>সিলেক্ট করুন</span>
+                                    </div>
+                                </div>
+                                <span class="upload-badge-btn"><i class="fa-solid fa-image"></i> নতুন ছবি সিলেক্ট করুন</span>
+                                <input type="file" id="editPhotoInput" accept="image/*" style="display: none;" onchange="previewUploadedPhoto(event, 'editPhotoPreview', 'editPhotoPlaceholder')">
+                            </label>
+
+                            <div class="form-grid-2">
+                                <div class="form-group"><label>পুরো নাম</label><input type="text" id="editName" required></div>
+                                <div class="form-group"><label>পেশা</label><input type="text" id="editProfession" required></div>
+                                <div class="form-group"><label>বয়স</label><input type="text" id="editAge" required></div>
+                                <div class="form-group"><label>শিক্ষাগত যোগ্যতা</label><input type="text" id="editEducation" required></div>
+                                <div class="form-group"><label>মাসিক আয়</label><input type="text" id="editIncome" required></div>
+                                <div class="form-group"><label>উচ্চতা</label><input type="text" id="editHeight" required></div>
+                                <div class="form-group"><label>ভাইয়ের সংখ্যা</label><input type="number" id="editBrothers" min="0" required></div>
+                                <div class="form-group"><label>বোনের সংখ্যা</label><input type="number" id="editSisters" min="0" required></div>
+                                <div class="form-group"><label>আগে বিবাহ হয়েছিল কি?</label>
+                                    <select id="editPrevMarriage">
+                                        <option value="না">না</option>
+                                        <option value="হ্যাঁ">হ্যাঁ</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label>বিবাহের বিবরণ</label><input type="text" id="editMarriageNote" required></div>
+                                <div class="form-group"><label>বর্তমান ঠিকানা</label><input type="text" id="editAddress" required></div>
+                                <div class="form-group"><label>যোগাযোগ নম্বর</label><input type="text" id="editPhone" required></div>
+                                <div class="form-group full"><label>আমার সম্পর্কে</label><textarea id="editAbout" rows="3"></textarea></div>
+                            </div>
+
+                            <button type="submit" class="btn-green-solid" style="margin-top: 14px;">
+                                <i class="fa-solid fa-floppy-disk"></i> পরিবর্তন সংরক্ষণ করুন
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="secMatches" class="dash-section">
+                    <div class="info-card">
+                        <div class="card-pill-header"><i class="fa-solid fa-heart"></i> আমার ম্যাচসমূহ</div>
+                        <div class="matches-grid" id="matchesGridContainer"></div>
+
+                        <div class="push-box">
+                            <h4 style="margin: 0 0 10px 0; color: var(--forest-dark);">
+                                <i class="fa-solid fa-user-plus"></i> নতুন ম্যাচের খবর যোগ করুন
+                            </h4>
+                            <form class="form-grid-2" onsubmit="addNewMatchProfile(event)">
+                                <div class="form-group">
+                                    <label>পাত্র বা পাত্রীর নাম *</label>
+                                    <input type="text" id="matchNameInput" placeholder="যেমন: আয়েশা সিদ্দিকা" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>বয়স ও পেশা *</label>
+                                    <input type="text" id="matchInfoInput" placeholder="যেমন: ২৩ বছর • শিক্ষিকা" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>শিক্ষা ও ঠিকানা *</label>
+                                    <input type="text" id="matchLocationInput" placeholder="যেমন: বি.এ. • ঢাকা" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>তার সম্পর্কে সংক্ষিপ্ত তথ্য *</label>
+                                    <input type="text" id="matchBioInput" placeholder="যেমন: দ্বীনদার ও পরিবারমুখী" required>
+                                </div>
+                                <div class="form-group full">
+                                    <button type="submit" class="btn-green-solid" style="width: fit-content;">
+                                        <i class="fa-solid fa-plus-circle"></i> আমার ম্যাচসমূহ-এ যুক্ত করুন
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="secMessages" class="dash-section">
+                    <div class="info-card">
+                        <div class="card-pill-header"><i class="fa-solid fa-envelope"></i> বার্তা ইনবক্স</div>
+                        <div class="chat-list" id="messagesListContainer"></div>
+
+                        <div class="push-box">
+                            <h4 style="margin: 0 0 10px 0; color: var(--forest-dark);">
+                                <i class="fa-solid fa-paper-plane"></i> নতুন বার্তা পাঠান / জমা রাখুন
+                            </h4>
+                            <form onsubmit="handleSendMessage(event)" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input type="text" id="msgSenderInput" placeholder="প্রেরক (যেমন: ম্যাচ টিম / আপনি)" style="flex: 0.4; padding: 9px 12px; border-radius: 8px; border: 1px solid #b7d8c2; font-family: inherit;" required>
+                                <input type="text" id="msgBodyInput" placeholder="বার্তা লিখুন..." style="flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #b7d8c2; font-family: inherit;" required>
+                                <button type="submit" class="btn-green-solid"><i class="fa-solid fa-paper-plane"></i> বার্তা জমা দিন</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="secSettings" class="dash-section">
+                    <div class="info-card">
+                        <div class="card-pill-header"><i class="fa-solid fa-gear"></i> সেটিংস ও লগইন পিন পরিবর্তন</div>
+
+                        <div class="setting-row">
+                            <div>
+                                <strong>প্রোফাইল প্রাইভেসি</strong>
+                                <div style="font-size: 13px; color: #52695a;">শুধুমাত্র যাচাইকৃত সদস্যরা আপনার বায়োডাটা দেখতে পারবেন</div>
+                            </div>
+                            <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--forest-main);">
+                        </div>
+
+                        <form onsubmit="handlePinChange(event)" style="margin-top: 16px;">
+                            <h4 style="margin: 0 0 10px 0; color: var(--forest-dark);">
+                                <i class="fa-solid fa-key"></i> লগইন পিন পরিবর্তন করুন
+                            </h4>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>বর্তমান লগইন পিন *</label>
+                                    <input type="password" id="currentPinInput" maxlength="6" placeholder="বর্তমান পিন লিখুন" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>নতুন লগইন পিন *</label>
+                                    <input type="password" id="newPinInput" maxlength="6" placeholder="নতুন পিন লিখুন" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-green-solid" style="margin-top: 12px;">
+                                <i class="fa-solid fa-shield-halved"></i> নতুন পিন সংরক্ষণ করুন
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
         </div>
 
-        <div class="call-strip">
-            <div>
-                <div class="call-text-small" id="call-label">Need Help? Call Us:</div>
-                <div class="call-numbers"><i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490</div>
-            </div>
-            <button type="button" class="contact-pill-btn" id="contact-us-btn" onclick="openCallModal()">Contact Us <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-    </footer>
-
-    <!-- মোবাইল বটম নেভিগেশন -->
-    <div class="mobile-bottom-nav">
-        <a href="#hero" id="mob-home"><i class="fa-solid fa-house"></i><span>Home</span></a>
-        <a href="#services" id="mob-services"><i class="fa-solid fa-screwdriver-wrench"></i><span>Services</span></a>
-        <a href="javascript:void(0)" onclick="openCallModal()" id="mob-call"><i class="fa-solid fa-phone"></i><span>Call Now</span></a>
-    </div>
-
-    <!-- সার্ভিস বিবরণ পপআপ মডাল -->
-    <div class="modal-backdrop" id="serviceModal" onclick="backdropClose(event, 'serviceModal')">
-        <div class="modal-card">
-            <button type="button" class="modal-close" onclick="closeModal('serviceModal')"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-title" id="modalServiceTitle"></div>
-            <div class="modal-categories" id="modalServiceCategories"></div>
-            <p class="modal-desc" id="modalServiceDesc"></p>
-            <button type="button" class="submit-btn" id="modalCallBtn" onclick="openCallModalFromService()">
-                <i class="fa-solid fa-phone"></i> Call Now
-            </button>
-        </div>
-    </div>
-
-    <!-- কল নম্বর সিলেকশন মডাল -->
-    <div class="modal-backdrop" id="callModal" onclick="backdropClose(event, 'callModal')">
-        <div class="modal-card">
-            <button type="button" class="modal-close" onclick="closeModal('callModal')"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-title" id="callModalTitle">Select a Number to Call</div>
-            <p class="modal-desc" id="callModalSub">Tap any number below to start a phone call:</p>
-            <div class="call-choice-list">
-                <a href="tel:01913762340" class="call-choice-btn">
-                    <span><i class="fa-solid fa-phone-volume"></i> 01913-762340</span>
-                    <span><i class="fa-solid fa-chevron-right"></i></span>
-                </a>
-                <a href="tel:01716930490" class="call-choice-btn">
-                    <span><i class="fa-solid fa-phone-volume"></i> 01716-930490</span>
-                    <span><i class="fa-solid fa-chevron-right"></i></span>
-                </a>
-            </div>
-        </div>
+        <footer class="bottom-footer">
+            <div>© ২০২৬ নয়ন ম্যাচমেকিং। সর্বস্বত্ব সংরক্ষিত।</div>
+            <div style="font-weight: 700;">একসাথে জীবনকে আরও সুন্দর করি</div>
+            <div>গোপনীয়তা নীতি | শর্তাবলী | সহায়তা</div>
+        </footer>
     </div>
 
     <script>
-        let currentLang = 'en';
+        let siteLang = 'bn';
+        let tempPhotoBase64 = "";
 
-        const servicesContent = {
-            en: [
-                {
-                    icon: 'smart-tv.png',
-                    name: 'LED TV Repair',
-                    categories: ['Display & Backlight', 'Circuit & Main Board', 'Parts Repair', 'New LED TV Sales'],
-                    desc: 'We repair LED and Smart TV display/backlight issues, replace or fix circuits and boards, and repair essential parts. Quality new TVs are also available. Call 01913-762340 or 01716-930490 for service or new TVs.'
-                },
-                {
-                    icon: 'fan.png',
-                    name: 'Fan, Motor & Machinery',
-                    categories: ['Fan Coil & Capacitor', 'Water Pump & Motor', 'Garments & Machinery'],
-                    desc: 'We handle fan coil rewinding, capacitor and bearing replacement, water pump motor repair, and electrical/mechanical servicing for garments and industrial machinery.'
-                },
-                {
-                    icon: 'Power-transformer.png',
-                    name: 'IPS Sales & Servicing',
-                    categories: ['New IPS Manufacturing', 'Old IPS Repair', 'Battery & Servicing'],
-                    desc: 'We build and sell reliable new IPS units according to your load needs, and provide complete repair, inverter fixing, and servicing for existing IPS systems.'
-                },
-                {
-                    icon: 'home.png',
-                    name: 'House Wiring & Supplies',
-                    categories: ['Full & Cornice Wiring', 'Switch, Socket & Goods', 'Home Service'],
-                    desc: 'Complete home and commercial wiring, cornice lighting wiring, and doorstep home service. Switches, sockets, and essential electrical accessories are available.'
-                },
-                {
-                    icon: 'cctv.png',
-                    name: 'CC Camera Sales & Service',
-                    categories: ['New CCTV Setup', 'Old Camera Repair', 'DVR/NVR & Cabling'],
-                    desc: 'Installation and setup of new CCTV cameras for homes, shops, and offices, along with fast repair and servicing of existing cameras and wiring.'
-                },
-                {
-                    icon: 'electric-motor.png',
-                    name: 'Electrical Installation',
-                    categories: ['DB Board & Breakers', 'Power Connection', 'Equipment Fitting'],
-                    desc: 'Safe and accurate installation of distribution boards, circuit breakers, heavy load connections, and electrical equipment.'
-                }
-            ],
-            bn: [
-                {
-                    icon: 'smart-tv.png',
-                    name: 'এলইডি টিভি মেরামত ও বিক্রয়',
-                    categories: ['ডিসপ্লে ও ব্যাকলাইট', 'সার্কিট ও মেইন বোর্ড', 'পার্টস মেরামত', 'নতুন টিভি বিক্রয়'],
-                    desc: 'এলইডি ও স্মার্ট টিভির ব্যাকলাইট পরিবর্তন, সার্কিট ও বোর্ড মেরামত এবং প্রয়োজনীয় যন্ত্রাংশ ঠিক করা হয়। পাশাপাশি নতুন টিভিও বিক্রয় করা হয়। যোগাযোগ করুন: 01913-762340 বা 01716-930490।'
-                },
-                {
-                    icon: 'fan.png',
-                    name: 'ফ্যান, মোটর ও মেশিনারি সার্ভিস',
-                    categories: ['ফ্যান কয়েল ও ক্যাপাসিটর', 'পাম্প ও মোটর মেরামত', 'গার্মেন্টস ও মেশিনারি'],
-                    desc: 'ফ্যানের কয়েল বাঁধা, ক্যাপাসিটর বদলানো এবং পাম্প মোটর মেরামতের পাশাপাশি গার্মেন্টস ও বিভিন্ন মেশিনারির সার্ভিসিং করা হয়।'
-                },
-                {
-                    icon: 'Power-transformer.png',
-                    name: 'আইপিএস তৈরি, বিক্রয় ও সার্ভিসিং',
-                    categories: ['নতুন আইপিএস তৈরি ও বিক্রয়', 'পুরাতন আইপিএস মেরামত', 'সার্ভিসিং'],
-                    desc: 'প্রয়োজন অনুযায়ী নতুন আইপিএস তৈরি ও বিক্রয় করা হয়। পুরাতন আইপিএস মেরামত, ঠিক করে দেওয়া ও নিয়মিত সার্ভিসিংয়ের কাজ করা হয়।'
-                },
-                {
-                    icon: 'home.png',
-                    name: 'হাউজ ওয়্যারিং ও মালামাল',
-                    categories: ['ফুল ও কার্নিশ ওয়্যারিং', 'সুইচ, সকেট ও সামগ্রী', 'হোম সার্ভিস'],
-                    desc: 'বাসাবাড়ির সম্পূর্ণ ওয়্যারিং, কার্নিশের ইলেকট্রিক কাজ ও হোম সার্ভিস দেওয়া হয়। এখানে সুইচ, সকেটসহ প্রয়োজনীয় সব ইলেকট্রিক্যাল মালামাল পাওয়া যায়।'
-                },
-                {
-                    icon: 'cctv.png',
-                    name: 'সিসি ক্যামেরা বিক্রয় ও মেরামত',
-                    categories: ['নতুন ক্যামেরা লাগানো', 'পুরাতন ক্যামেরা রিপেয়ার', 'হোম ও অফিস সার্ভিস'],
-                    desc: 'নতুন সিসি ক্যামেরা লাগানো ও সেটআপ করা হয় এবং পুরাতন ক্যামেরার মেরামত ও হোম সার্ভিস দেওয়া হয়।'
-                },
-                {
-                    icon: 'electric-motor.png',
-                    name: 'ইলেকট্রিক্যাল ইনস্টলেশন',
-                    categories: ['ব্রেকার ও ডিবি বোর্ড', 'পাওয়ার সংযোগ', 'যন্ত্রাংশ স্থাপন'],
-                    desc: 'নিরাপদ ও নির্ভুলভাবে বিভিন্ন ইলেকট্রিক্যাল যন্ত্রাংশ, ব্রেকার এবং পাওয়ার সংযোগ স্থাপন করা হয়।'
-                }
-            ]
-        };
+        // ল্যান্ডিং পেজের লেখাগুলো বাংলা <-> English রূপান্তর ফাংশন
+        function toggleSiteLanguage() {
+            siteLang = siteLang === 'bn' ? 'en' : 'bn';
+            document.getElementById('htmlTag').setAttribute('lang', siteLang);
+            document.getElementById('landingLangBtn').innerHTML =
+                `<i class="fa-solid fa-language"></i> ${siteLang === 'bn' ? 'English' : 'বাংলা'}`;
 
-        function renderServicesGrid() {
-            const list = servicesContent[currentLang];
-            document.getElementById('services-grid').innerHTML = list.map((item, idx) => `
-                <div class="service-box" onclick="openServiceModal(${idx})">
-                    <div class="service-icon"><img src="${item.icon}" alt="${item.name}"></div>
-                    <div class="service-name">${item.name}</div>
-                    <span class="service-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+            document.querySelectorAll('#landingPage [data-bn]').forEach(el => {
+                el.innerText = siteLang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+            });
+        }
+
+        function previewUploadedPhoto(event, imgId, placeholderId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempPhotoBase64 = e.target.result;
+                const imgEl = document.getElementById(imgId);
+                const placeEl = document.getElementById(placeholderId);
+                imgEl.src = tempPhotoBase64;
+                imgEl.style.display = 'block';
+                if (placeEl) placeEl.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleMarriageNote() {
+            const val = document.querySelector('input[name="prevMarriage"]:checked').value;
+            const noteInput = document.getElementById('regMarriageNote');
+            if (val === 'না') {
+                noteInput.value = "আগে কোনো বিবাহ হয়নি (অবিবাহিত)";
+            } else {
+                noteInput.value = "";
+                noteInput.placeholder = "পূর্বের বিবাহ/তালাকের সংক্ষিপ্ত বিবরণ লিখুন";
+            }
+        }
+
+        function openAuthModal(mode) {
+            document.getElementById('authModal').classList.add('open');
+            switchAuthTab(mode);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('open');
+        }
+
+        function switchAuthTab(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabLogin = document.getElementById('tabLoginBtn');
+            const tabSignup = document.getElementById('tabSignupBtn');
+            const card = document.getElementById('authModalCard');
+
+            if (mode === 'login') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                tabLogin.classList.add('active');
+                tabSignup.classList.remove('active');
+                card.classList.add('login-only');
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                tabSignup.classList.add('active');
+                tabLogin.classList.remove('active');
+                card.classList.remove('login-only');
+            }
+        }
+
+        function handleSignupSubmit(e) {
+            e.preventDefault();
+            const prevMarriageVal = document.querySelector('input[name="prevMarriage"]:checked').value;
+
+            const userData = {
+                email: document.getElementById('regEmail').value.trim(),
+                pin: document.getElementById('regPin').value.trim(),
+                photo: tempPhotoBase64,
+                name: document.getElementById('regName').value.trim(),
+                profession: document.getElementById('regProfession').value.trim(),
+                age: document.getElementById('regAge').value.trim(),
+                education: document.getElementById('regEducation').value.trim(),
+                gender: document.getElementById('regGender').value,
+                income: document.getElementById('regIncome').value.trim(),
+                height: document.getElementById('regHeight').value.trim(),
+                blood: document.getElementById('regBlood').value.trim(),
+                religion: document.getElementById('regReligion').value.trim(),
+                nationality: document.getElementById('regNationality').value.trim(),
+                address: document.getElementById('regAddress').value.trim(),
+                father: document.getElementById('regFather').value.trim(),
+                mother: document.getElementById('regMother').value.trim(),
+                brothers: document.getElementById('regBrothers').value,
+                sisters: document.getElementById('regSisters').value,
+                familyStatus: document.getElementById('regFamilyStatus').value,
+                phone: document.getElementById('regPhone').value.trim(),
+                prevMarriage: prevMarriageVal,
+                marriageNote: document.getElementById('regMarriageNote').value.trim(),
+                about: document.getElementById('regAbout').value.trim(),
+                matches: [
+                    {
+                        name: "নুসরাত জাহান",
+                        info: "২৪ বছর • শিক্ষিকা",
+                        location: "বি.এসসি. • ঢাকা",
+                        bio: "দ্বীনদার, হাসিখুশি ও পরিবারকে সময় দিতে ভালোবাসেন।"
+                    }
+                ],
+                messages: [
+                    {
+                        sender: "Nayan Matchmaking টিম",
+                        body: "স্বাগতম! আপনার প্রোফাইল তৈরি হয়েছে এবং আপনার সেট করা পিন সক্রিয় রয়েছে।",
+                        time: "এইমাত্র"
+                    }
+                ]
+            };
+
+            localStorage.setItem('nayanUserProfile', JSON.stringify(userData));
+            localStorage.setItem('nayanSessionActive', 'true');
+            closeAuthModal();
+            renderDashboard(userData);
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const idInput = document.getElementById('loginIdentifier').value.trim();
+            const pinInput = document.getElementById('loginPin').value.trim();
+            const raw = localStorage.getItem('nayanUserProfile');
+
+            if (!raw) {
+                alert("কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে নতুন অ্যাকাউন্ট তৈরি করুন।");
+                switchAuthTab('signup');
+                return;
+            }
+
+            const user = JSON.parse(raw);
+            const idMatches = (user.email === idInput || user.phone === idInput);
+
+            if (idMatches && user.pin === pinInput) {
+                localStorage.setItem('nayanSessionActive', 'true');
+                closeAuthModal();
+                renderDashboard(user);
+            } else {
+                alert("ইমেইল/ফোন নম্বর অথবা লগইন পিন সঠিক নয়!");
+            }
+        }
+
+        function renderDashboard(user) {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('dashboardApp').style.display = 'flex';
+            document.body.classList.add('dashboard-mode');
+
+            document.getElementById('sideUserName').innerText = user.name;
+            document.getElementById('heroUserName').innerText = user.name;
+            document.getElementById('heroMarriageStatusText').innerText = `আগে বিবাহ: ${user.prevMarriage} — ${user.marriageNote}`;
+
+            document.getElementById('viewName').innerText = user.name;
+            document.getElementById('viewProfession').innerText = user.profession;
+            document.getElementById('viewAge').innerText = user.age;
+            document.getElementById('viewEducation').innerText = user.education;
+            document.getElementById('viewGender').innerText = user.gender;
+            document.getElementById('viewIncome').innerText = user.income;
+            document.getElementById('viewPrevMarriage').innerText = user.prevMarriage;
+            document.getElementById('viewReligion').innerText = user.religion;
+            document.getElementById('viewHeight').innerText = user.height;
+            document.getElementById('viewBlood').innerText = user.blood;
+            document.getElementById('viewAddress').innerText = user.address;
+            document.getElementById('viewMarriageNote').innerText = user.marriageNote;
+
+            document.getElementById('viewFather').innerText = user.father;
+            document.getElementById('viewMother').innerText = user.mother;
+            document.getElementById('viewBrothers').innerText = `${user.brothers} জন`;
+            document.getElementById('viewSisters').innerText = `${user.sisters} জন`;
+            document.getElementById('viewFamilyStatus').innerText = user.familyStatus;
+            document.getElementById('viewPhone').innerText = user.phone;
+            document.getElementById('viewAbout').innerText = user.about;
+
+            const sideImg = document.getElementById('sideAvatarImg');
+            const sideFall = document.getElementById('sideAvatarFallback');
+            const heroImg = document.getElementById('heroPortraitImg');
+            const heroFall = document.getElementById('heroPortraitFallback');
+            const topMini = document.getElementById('topMiniAvatarBox');
+
+            if (user.photo) {
+                sideImg.src = user.photo;
+                sideImg.style.display = 'block';
+                sideFall.style.display = 'none';
+                heroImg.src = user.photo;
+                heroImg.style.display = 'block';
+                heroFall.style.display = 'none';
+                topMini.innerHTML = `<img src="${user.photo}" alt="Avatar">`;
+            } else {
+                sideImg.style.display = 'none';
+                sideFall.style.display = 'block';
+                heroImg.style.display = 'none';
+                heroFall.style.display = 'block';
+                topMini.innerHTML = `<i class="fa-solid fa-user"></i>`;
+            }
+
+            document.getElementById('editName').value = user.name;
+            document.getElementById('editProfession').value = user.profession;
+            document.getElementById('editAge').value = user.age;
+            document.getElementById('editEducation').value = user.education;
+            document.getElementById('editIncome').value = user.income;
+            document.getElementById('editHeight').value = user.height;
+            document.getElementById('editBrothers').value = user.brothers;
+            document.getElementById('editSisters').value = user.sisters;
+            document.getElementById('editPrevMarriage').value = user.prevMarriage;
+            document.getElementById('editMarriageNote').value = user.marriageNote;
+            document.getElementById('editAddress').value = user.address;
+            document.getElementById('editPhone').value = user.phone;
+            document.getElementById('editAbout').value = user.about;
+
+            document.getElementById('biodataFullText').innerHTML = `
+                <strong>নাম:</strong> ${user.name} | <strong>বয়স:</strong> ${user.age} | <strong>লিঙ্গ:</strong> ${user.gender}<br>
+                <strong>পেশা:</strong> ${user.profession} | <strong>মাসিক আয়:</strong> ${user.income}<br>
+                <strong>শিক্ষাগত যোগ্যতা:</strong> ${user.education} | <strong>উচ্চতা:</strong> ${user.height} | <strong>রক্তের গ্রুপ:</strong> ${user.blood}<br>
+                <strong>বাবা:</strong> ${user.father} | <strong>মা:</strong> ${user.mother} | <strong>ভাই:</strong> ${user.brothers} জন | <strong>বোন:</strong> ${user.sisters} জন<br>
+                <strong>আগে বিবাহ:</strong> ${user.prevMarriage} (${user.marriageNote})<br>
+                <strong>ঠিকানা:</strong> ${user.address} | <strong>ফোন:</strong> ${user.phone}<br>
+                <strong>আমার সম্পর্কে:</strong> ${user.about}
+            `;
+
+            renderMatchesAndMessages(user);
+        }
+
+        function renderMatchesAndMessages(user) {
+            const matchesArr = user.matches || [];
+            const msgsArr = user.messages || [];
+
+            document.getElementById('sideMatchBadge').innerText = matchesArr.length;
+            document.getElementById('sideMsgBadge').innerText = msgsArr.length;
+            document.getElementById('topMsgBadge').innerText = msgsArr.length;
+            document.getElementById('statMatchesCount').innerText = matchesArr.length;
+            document.getElementById('statMessagesCount').innerText = msgsArr.length;
+
+            const mContainer = document.getElementById('matchesGridContainer');
+            mContainer.innerHTML = matchesArr.map(m => `
+                <div class="match-item-card">
+                    <div>
+                        <span class="match-top-badge"><i class="fa-solid fa-heart"></i> নতুন ম্যাচ</span>
+                        <h4 style="margin: 0 0 4px 0; color: var(--forest-dark);">${m.name}</h4>
+                        <div style="font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px;">${m.info}</div>
+                        <div style="font-size: 12.5px; color: #52695a; margin-bottom: 8px;"><i class="fa-solid fa-location-dot"></i> ${m.location}</div>
+                        <p style="margin: 0 0 12px 0; font-size: 13px; color: #1f2937;">${m.bio}</p>
+                    </div>
+                    <button class="btn-green-outline" style="width: fit-content; font-size: 12.5px;" onclick="showDashSection('secMessages')">
+                        <i class="fa-solid fa-envelope"></i> বার্তা পাঠান
+                    </button>
+                </div>
+            `).join('');
+
+            const msgContainer = document.getElementById('messagesListContainer');
+            msgContainer.innerHTML = msgsArr.map(msg => `
+                <div class="chat-item">
+                    <div>
+                        <strong><i class="fa-solid fa-circle-user" style="color: var(--forest-main);"></i> ${msg.sender}</strong>
+                        <p style="margin: 4px 0 0 0; font-size: 13.5px;">${msg.body}</p>
+                    </div>
+                    <span style="font-size: 12px; color: #52695a;">${msg.time}</span>
                 </div>
             `).join('');
         }
 
-        function openServiceModal(index) {
-            const item = servicesContent[currentLang][index];
-            document.getElementById('modalServiceTitle').innerText = item.name;
-            document.getElementById('modalServiceCategories').innerHTML = item.categories
-                .map(cat => `<span class="cat-chip">${cat}</span>`).join('');
-            document.getElementById('modalServiceDesc').innerText = item.desc;
-            document.getElementById('modalCallBtn').innerHTML = currentLang === 'bn'
-                ? '<i class="fa-solid fa-phone"></i> নম্বর বেছে কল করুন'
-                : '<i class="fa-solid fa-phone"></i> Call Now';
-            document.getElementById('serviceModal').classList.add('active');
+        function addNewMatchProfile(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('nayanUserProfile'));
+            if (!user) return;
+
+            user.matches.unshift({
+                name: document.getElementById('matchNameInput').value.trim(),
+                info: document.getElementById('matchInfoInput').value.trim(),
+                location: document.getElementById('matchLocationInput').value.trim(),
+                bio: document.getElementById('matchBioInput').value.trim()
+            });
+
+            localStorage.setItem('nayanUserProfile', JSON.stringify(user));
+            renderMatchesAndMessages(user);
+            e.target.reset();
+            alert("নতুন ম্যাচের তথ্য 'আমার ম্যাচসমূহ' সেকশনে যুক্ত হয়েছে!");
         }
 
-        function openCallModal() {
-            closeMobileMenu();
-            document.getElementById('callModalTitle').innerText = currentLang === 'bn'
-                ? 'কল করার নম্বর বেছে নিন'
-                : 'Select a Number to Call';
-            document.getElementById('callModalSub').innerText = currentLang === 'bn'
-                ? 'যেকোনো একটি নম্বরে চাপ দিলে সরাসরি কল যাবে:'
-                : 'Tap any number below to start a phone call:';
-            document.getElementById('callModal').classList.add('active');
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('nayanUserProfile'));
+            if (!user) return;
+
+            user.messages.unshift({
+                sender: document.getElementById('msgSenderInput').value.trim(),
+                body: document.getElementById('msgBodyInput').value.trim(),
+                time: "এইমাত্র"
+            });
+
+            localStorage.setItem('nayanUserProfile', JSON.stringify(user));
+            renderMatchesAndMessages(user);
+            e.target.reset();
         }
 
-        function openCallModalFromService() {
-            closeModal('serviceModal');
-            openCallModal();
-        }
+        function handleEditProfileSubmit(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('nayanUserProfile'));
+            if (!user) return;
 
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
+            user.name = document.getElementById('editName').value.trim();
+            user.profession = document.getElementById('editProfession').value.trim();
+            user.age = document.getElementById('editAge').value.trim();
+            user.education = document.getElementById('editEducation').value.trim();
+            user.income = document.getElementById('editIncome').value.trim();
+            user.height = document.getElementById('editHeight').value.trim();
+            user.brothers = document.getElementById('editBrothers').value;
+            user.sisters = document.getElementById('editSisters').value;
+            user.prevMarriage = document.getElementById('editPrevMarriage').value;
+            user.marriageNote = document.getElementById('editMarriageNote').value.trim();
+            user.address = document.getElementById('editAddress').value.trim();
+            user.phone = document.getElementById('editPhone').value.trim();
+            user.about = document.getElementById('editAbout').value.trim();
 
-        function backdropClose(event, id) {
-            if (event.target.id === id) {
-                closeModal(id);
+            if (tempPhotoBase64) {
+                user.photo = tempPhotoBase64;
             }
+
+            localStorage.setItem('nayanUserProfile', JSON.stringify(user));
+            renderDashboard(user);
+            showDashSection('secProfile');
+            alert("আপনার প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!");
         }
 
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenuDrawer').classList.toggle('open');
-        }
+        function handlePinChange(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('nayanUserProfile'));
+            if (!user) return;
 
-        function closeMobileMenu() {
-            document.getElementById('mobileMenuDrawer').classList.remove('open');
-        }
+            const currPin = document.getElementById('currentPinInput').value.trim();
+            const nextPin = document.getElementById('newPinInput').value.trim();
 
-        function scrollToContact() {
-            closeMobileMenu();
-            const target = document.getElementById('feedback');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
+            if (currPin !== user.pin) {
+                alert("বর্তমান লগইন পিন সঠিক নয়!");
+                return;
             }
+
+            user.pin = nextPin;
+            localStorage.setItem('nayanUserProfile', JSON.stringify(user));
+            e.target.reset();
+            alert("আপনার লগইন পিন সফলভাবে পরিবর্তন করা হয়েছে!");
         }
 
-        function toggleLanguage() {
-            const isEn = currentLang === 'en';
-            currentLang = isEn ? 'bn' : 'en';
+        function showDashSection(sectionId) {
+            document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(sectionId).classList.add('active-section');
 
-            document.getElementById('page-title').innerText = isEn ? 'রফিকুল ইলেকট্রনিক্স' : 'Rafiqul Electronics';
-            document.getElementById('hero-banner').src = isEn ? 'banner-bn.png' : 'banner-en.png';
+            document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+            const sideMap = {
+                'secProfile': 'sideDashBtn',
+                'secBiodata': 'sideBiodataBtn',
+                'secEditProfile': 'sideEditBtn',
+                'secMatches': 'sideMatchesBtn',
+                'secMessages': 'sideMsgBtn',
+                'secSettings': 'sideSettingsBtn'
+            };
+            if (sideMap[sectionId]) document.getElementById(sideMap[sectionId]).classList.add('active');
 
-            document.getElementById('top-address').innerHTML = isEn
-                ? '<i class="fa-solid fa-location-dot"></i> বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর'
-                : '<i class="fa-solid fa-location-dot"></i> Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur';
-
-            document.getElementById('top-contact').innerHTML =
-                '<i class="fa-solid fa-envelope"></i> mdrofiqulelectroncs@gmail.com &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490';
-
-            document.getElementById('brand-name').innerHTML = isEn
-                ? 'রফিকুল <span>ইলেকট্রনিক্স</span>'
-                : 'Rafiqul <span>Electronics</span>';
-            document.getElementById('brand-sub').innerText = isEn
-                ? 'আপনার জীবনের শক্তি'
-                : 'POWERING YOUR LIFE';
-
-            document.getElementById('nav-home').innerHTML = isEn
-                ? '<i class="fa-solid fa-house"></i> হোম'
-                : '<i class="fa-solid fa-house"></i> Home';
-            document.getElementById('nav-services').innerText = isEn ? 'সেবাসমূহ' : 'Services';
-            document.getElementById('nav-about').innerText = isEn ? 'পরিচিতি' : 'About';
-            document.getElementById('nav-contact').innerText = isEn ? 'যোগাযোগ' : 'Contact';
-
-            document.getElementById('langToggleBtn').innerHTML = isEn
-                ? '<i class="fa-solid fa-globe"></i> English'
-                : '<i class="fa-solid fa-globe"></i> বাংলা';
-            document.getElementById('mobLangBtn').innerHTML = isEn
-                ? '<i class="fa-solid fa-globe"></i> English'
-                : '<i class="fa-solid fa-globe"></i> বাংলা';
-
-            document.getElementById('support-btn').innerHTML = isEn
-                ? '<i class="fa-solid fa-headset"></i> সাপোর্ট নিন'
-                : '<i class="fa-solid fa-headset"></i> Get Support';
-            document.getElementById('mobSupportBtn').innerHTML = isEn
-                ? '<i class="fa-solid fa-headset"></i> সাপোর্ট নিন'
-                : '<i class="fa-solid fa-headset"></i> Get Support';
-
-            document.getElementById('mob-link-home').innerHTML = isEn
-                ? '<i class="fa-solid fa-house"></i> হোম'
-                : '<i class="fa-solid fa-house"></i> Home';
-            document.getElementById('mob-link-services').innerHTML = isEn
-                ? '<i class="fa-solid fa-screwdriver-wrench"></i> সেবাসমূহ'
-                : '<i class="fa-solid fa-screwdriver-wrench"></i> Services';
-            document.getElementById('mob-link-about').innerHTML = isEn
-                ? '<i class="fa-solid fa-store"></i> পরিচিতি'
-                : '<i class="fa-solid fa-store"></i> About';
-            document.getElementById('mob-link-contact').innerHTML = isEn
-                ? '<i class="fa-solid fa-envelope"></i> যোগাযোগ ও মতামত'
-                : '<i class="fa-solid fa-envelope"></i> Contact & Feedback';
-
-            document.getElementById('mobDrawerInfo').innerHTML = isEn
-                ? 'বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর<br>01913-762340 | 01716-930490'
-                : 'Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>01913-762340 | 01716-930490';
-
-            document.getElementById('services-heading').innerHTML = isEn
-                ? 'আমাদের <span>সেবাসমূহ</span>'
-                : 'Our <span>Services</span>';
-            document.getElementById('services-sub').innerText = isEn
-                ? 'সব ধরনের ইলেকট্রিক্যাল সমাধান একই ছাদের নিচে'
-                : 'Complete Electrical Solutions Under One Roof';
-
-            renderServicesGrid();
-
-            document.getElementById('store-card-title').innerText = isEn ? 'রফিকুল ইলেকট্রনিক্স' : 'Rafiqul Electronics';
-            document.getElementById('store-card-desc').innerText = isEn
-                ? 'বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর'
-                : 'Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur';
-
-            document.getElementById('about-heading').innerHTML = isEn
-                ? '<span>রফিকুল ইলেকট্রনিক্স</span> সম্পর্কে'
-                : 'About <span>Rafiqul Electronics</span>';
-            document.getElementById('about-desc').innerText = isEn
-                ? 'আমরা মানসম্মত ইলেকট্রিক্যাল পণ্য ও পেশাদার সেবা দিতে প্রতিশ্রুতিবদ্ধ। দীর্ঘ অভিজ্ঞতা নিয়ে আমরা আপনার ঘর ও ব্যবসার সেরা সমাধান নিশ্চিত করি।'
-                : 'We are committed to providing high-quality electrical products and professional service. With years of experience, we ensure the best solution for your home and business.';
-            document.getElementById('learn-more-btn').innerHTML = isEn
-                ? 'বিস্তারিত জানুন <i class="fa-solid fa-arrow-right"></i>'
-                : 'Learn More <i class="fa-solid fa-arrow-right"></i>';
-
-            document.getElementById('feat-1').innerText = isEn ? 'বিশ্বস্ত সেবা' : 'Trusted Service';
-            document.getElementById('feat-2').innerText = isEn ? 'দ্রুত সার্ভিস' : 'Fast Service';
-            document.getElementById('feat-3').innerText = isEn ? 'দক্ষ টিম' : 'Expert Team';
-            document.getElementById('feat-4').innerText = isEn ? '২৪/৭ সাপোর্ট' : '24/7 Support';
-
-            document.getElementById('feedback-heading').innerText = isEn ? 'আপনার মূল্যবান মতামত দিন:' : 'Give your valuable feedback:';
-            document.getElementById('feedback-input').placeholder = isEn ? 'এখানে আপনার মতামত লিখুন...' : 'Write your feedback here...';
-            document.getElementById('submit-btn-text').innerText = isEn ? 'মতামত পাঠান' : 'Send Feedback';
-            document.getElementById('recent-reviews-title').innerText = isEn ? 'গ্রাহকদের মতামত:' : 'Customer Reviews:';
-
-            document.getElementById('stat-1').innerText = isEn ? 'সন্তুষ্ট গ্রাহক' : 'Happy Customers';
-            document.getElementById('stat-2').innerText = isEn ? 'বছরের অভিজ্ঞতা' : 'Years Experience';
-            document.getElementById('stat-3').innerText = isEn ? 'সন্তুষ্টি' : 'Satisfaction';
-            document.getElementById('call-label').innerText = isEn ? 'সহায়তা লাগবে? কল করুন:' : 'Need Help? Call Us:';
-            document.getElementById('contact-us-btn').innerHTML = isEn
-                ? 'যোগাযোগ করুন <i class="fa-solid fa-arrow-right"></i>'
-                : 'Contact Us <i class="fa-solid fa-arrow-right"></i>';
-
-            document.getElementById('mob-home').innerHTML = isEn
-                ? '<i class="fa-solid fa-house"></i><span>হোম</span>'
-                : '<i class="fa-solid fa-house"></i><span>Home</span>';
-            document.getElementById('mob-services').innerHTML = isEn
-                ? '<i class="fa-solid fa-screwdriver-wrench"></i><span>সেবাসমূহ</span>'
-                : '<i class="fa-solid fa-screwdriver-wrench"></i><span>Services</span>';
-            document.getElementById('mob-call').innerHTML = isEn
-                ? '<i class="fa-solid fa-phone"></i><span>কল করুন</span>'
-                : '<i class="fa-solid fa-phone"></i><span>Call Now</span>';
+            document.querySelectorAll('.top-nav .nav-item').forEach(b => b.classList.remove('active'));
+            const topMap = {
+                'secProfile': 'topProfileBtn',
+                'secMatches': 'topMatchBtn',
+                'secMessages': 'topMsgBtn',
+                'secSettings': 'topSettingsBtn'
+            };
+            if (topMap[sectionId]) document.getElementById(topMap[sectionId]).classList.add('active');
         }
 
-        function saveReviewLocally() {
-            const text = document.getElementById('feedback-input').value.trim();
-            if (text) {
-                const reviews = JSON.parse(localStorage.getItem('shopReviews') || '[]');
-                reviews.unshift(text);
-                localStorage.setItem('shopReviews', JSON.stringify(reviews));
+        function logoutUser() {
+            localStorage.setItem('nayanSessionActive', 'false');
+            document.getElementById('dashboardApp').style.display = 'none';
+            document.getElementById('landingPage').style.display = 'flex';
+            document.body.classList.remove('dashboard-mode');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const active = localStorage.getItem('nayanSessionActive') === 'true';
+            const raw = localStorage.getItem('nayanUserProfile');
+            if (active && raw) {
+                renderDashboard(JSON.parse(raw));
             }
-        }
-
-        window.onload = function () {
-            renderServicesGrid();
-            const reviews = JSON.parse(localStorage.getItem('shopReviews') || '[]');
-            if (reviews.length > 0) {
-                const container = document.getElementById('reviewsContainer');
-                container.innerHTML = '';
-                reviews.forEach(rev => {
-                    const div = document.createElement('div');
-                    div.className = 'review-entry';
-                    div.innerText = `"${rev}"`;
-                    container.appendChild(div);
-                });
-            }
-        };
+        });
     </script>
-
 </body>
 </html>
