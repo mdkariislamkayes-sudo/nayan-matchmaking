@@ -303,6 +303,21 @@
             }
             .info-pair-grid, .form-grid-2 { grid-template-columns: 1fr; }
         }
+
+        /* মোবাইল স্ক্রিনে সাইন-আপ চেকলিস্ট লিস্ট লুকানো */
+        @media (max-width: 768px) {
+            .checklist-panel {
+                display: none !important;
+            }
+            .signup-shell {
+                grid-template-columns: 1fr;
+                margin: 12px auto 24px auto;
+                padding: 0 12px;
+            }
+            .form-card {
+                padding: 16px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -444,7 +459,7 @@
                             </span>
                         </div>
                         <span class="btn-green"><i class="fa-solid fa-cloud-arrow-up"></i> ImgBB-তে ছবি আপলোড ও প্রিভিউ</span>
-                        <small id="imgbbStatusText" style="margin-top:5px; color:var(--text-muted);"></small>
+                        <small id="imgbbStatusText" style="margin-top:6px; color:var(--text-muted); text-align:center;">গ্যালারি বা ক্যামেরা থেকে ছবি নির্বাচন করুন</small>
                         <input type="file" id="signupPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
                     </label>
 
@@ -850,7 +865,6 @@
                         </div>
                     </div>
 
-                    <!-- অ্যাডমিন প্রোফাইল + অ্যাডমিন পিন পরিবর্তন -->
                     <div id="aTabAdminProfile" class="a-tab-view">
                         <div class="white-card" style="margin-bottom:16px;">
                             <div class="green-pill-header"><i class="fa-solid fa-user-shield"></i> অ্যাডমিন প্রোফাইল ও ডিটেইলস</div>
@@ -899,7 +913,7 @@
 
         initializeApp(firebaseConfig);
         const DB_URL = firebaseConfig.databaseURL;
-        const IMGBB_KEY = "6f62bf7c7f466fe1e7607808fe59112";
+        const IMGBB_KEY = "a2a524ee67b4091390390cc8c784b292";
         const DEFAULT_ADMIN_PASS = "admin2026";
 
         let uploadedPhotoUrl = "";
@@ -972,6 +986,7 @@
         window.handlePhotoUpload = async function(e) {
             const file = e.target.files[0];
             if (!file) return;
+
             const reader = new FileReader();
             reader.onload = ev => {
                 const img = document.getElementById("signupPreviewImg");
@@ -982,21 +997,31 @@
             reader.readAsDataURL(file);
 
             const st = document.getElementById("imgbbStatusText");
-            st.innerText = "ImgBB-তে আপলোড হচ্ছে...";
+            st.style.color = "#0c6b32";
+            st.innerText = "ImgBB-তে ছবি আপলোড হচ্ছে...";
+
             const fd = new FormData();
             fd.append("image", file);
+
             try {
-                const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method: "POST", body: fd });
+                const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, {
+                    method: "POST",
+                    body: fd
+                });
                 const data = await res.json();
-                if (data.success && data.data?.url) {
-                    uploadedPhotoUrl = data.data.url;
-                    st.innerText = "ছবি আপলোড সম্পন্ন!";
+                const directUrl = data?.data?.url || data?.data?.display_url;
+
+                if (data.success && directUrl) {
+                    uploadedPhotoUrl = directUrl;
+                    st.innerText = "ImgBB-তে আপলোড সফল! লিংক ডেটাবেসে সেভ হবে।";
                     updateChecklist();
                 } else {
-                    st.innerText = "আপলোড করা যায়নি।";
+                    st.style.color = "#dc2626";
+                    st.innerText = "ছবি আপলোড ব্যর্থ: " + (data?.error?.message || "আবার চেষ্টা করুন");
                 }
             } catch {
-                st.innerText = "নেটওয়ার্ক ত্রুটি।";
+                st.style.color = "#dc2626";
+                st.innerText = "নেটওয়ার্ক ত্রুটি! ইন্টারনেট সংযোগ চেক করুন।";
             }
         };
 
@@ -1046,11 +1071,16 @@
                 messages: []
             };
 
-            await fetch(`${DB_URL}/users/${key}.json`, {
+            const putRes = await fetch(`${DB_URL}/users/${key}.json`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             });
+
+            if (!putRes.ok) {
+                alert("Firebase ডেটাবেসে সংরক্ষণ করা যায়নি। ডেটাবেস Rules চেক করুন।");
+                return;
+            }
 
             await loadUserDashboard(key, payload);
         };
@@ -1294,7 +1324,6 @@
             });
         };
 
-        // ================= অ্যাডমিন প্যানেল ফাংশন =================
         window.openAdminGate = async function() {
             const currentPin = await getAdminPin();
             const pass = prompt("অ্যাডমিন পাসকোড দিন:");
@@ -1381,7 +1410,7 @@
             }
             tbody.innerHTML = entries.map(([k, u]) => `
                 <tr>
-                    <td>${u.photoUrl ? `<img src="${u.photoUrl}" class="mini-user-pic">` : `<span class="mini-user-pic"><i class="fa-solid fa-user"></i></span>`}</td>
+                    <td>${u.photoUrl ? `<img src="${u.photoUrl}" class="mini-user-pic" alt="photo">` : `<span class="mini-user-pic"><i class="fa-solid fa-user"></i></span>`}</td>
                     <td><strong>${safe(u.name)}</strong></td>
                     <td>${safe(u.age)}</td>
                     <td>${safe(u.profession)}</td>
@@ -1410,7 +1439,7 @@
             if (!u) return;
             document.getElementById("adminClientPreviewBody").innerHTML = `
                 <div style="width:92px; height:92px; border-radius:50%; margin:0 auto 10px auto; border:3px solid var(--forest-main); overflow:hidden; display:flex; align-items:center; justify-content:center; background:#eef7f0;">
-                    ${u.photoUrl ? `<img src="${u.photoUrl}" style="width:100%; height:100%; object-fit:cover;">` : `<i class="fa-solid fa-user" style="font-size:34px; color:var(--forest-main);"></i>`}
+                    ${u.photoUrl ? `<img src="${u.photoUrl}" style="width:100%; height:100%; object-fit:cover;" alt="client">` : `<i class="fa-solid fa-user" style="font-size:34px; color:var(--forest-main);"></i>`}
                 </div>
                 <h3 style="margin:0 0 4px 0;">${safe(u.name)}</h3>
                 <span style="background:#16a34a; color:#fff; font-size:11.5px; padding:2px 10px; border-radius:12px;">✓ যাচাইকৃত</span>
