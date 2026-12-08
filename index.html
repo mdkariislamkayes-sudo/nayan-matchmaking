@@ -26,6 +26,7 @@
             color: var(--text-dark);
             background: #f2f8f4;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .route-page { display: none; min-height: 100vh; flex-direction: column; }
@@ -50,37 +51,39 @@
             background: linear-gradient(180deg, #16a34a, #0b5c2b);
             color: #fff;
             border: none;
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 22px;
             font-family: inherit;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            white-space: nowrap;
         }
         .btn-green:disabled { opacity: 0.65; cursor: not-allowed; }
         .btn-outline {
             background: #fff;
             color: var(--forest-dark);
             border: 1.5px solid var(--forest-main);
-            padding: 7px 16px;
+            padding: 7px 14px;
             border-radius: 22px;
             font-family: inherit;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            white-space: nowrap;
         }
         .btn-blue {
             background: #2563eb;
             color: #fff;
             border: none;
-            padding: 5px 10px;
-            border-radius: 6px;
+            padding: 6px 10px;
+            border-radius: 7px;
             font-family: inherit;
             font-size: 12px;
             font-weight: 600;
@@ -88,43 +91,69 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            white-space: nowrap;
         }
         .btn-red {
             background: #ef4444;
             color: #fff;
             border: none;
-            padding: 5px 9px;
-            border-radius: 6px;
+            padding: 6px 9px;
+            border-radius: 7px;
             font-size: 12px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            white-space: nowrap;
+        }
+
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 350;
+        }
+        .drawer-backdrop.open { display: block; }
+
+        .mobile-menu-trigger {
+            display: none;
+            background: var(--soft-mint);
+            color: var(--forest-dark);
+            border: 1px solid var(--border-soft);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .landing-nav {
             background: #fff;
             border-bottom: 2px solid var(--border-soft);
-            padding: 12px 24px;
+            padding: 10px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .brand-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .brand-logo { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
         .brand-circle {
-            width: 42px; height: 42px; border-radius: 50%;
+            width: 38px; height: 38px; border-radius: 50%;
             background: linear-gradient(135deg, #15803d, #064e24);
             color: #fff; display: flex; align-items: center; justify-content: center;
-            font-size: 19px; border: 2px solid var(--gold-accent);
+            font-size: 17px; border: 2px solid var(--gold-accent); flex-shrink: 0;
         }
         .hadith-grid {
             max-width: 1140px; width: 100%; margin: 0 auto 36px auto;
-            padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+            padding: 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
         }
         .hadith-card {
             background: #fff; border-radius: 16px; padding: 18px;
@@ -137,8 +166,8 @@
         }
 
         .signup-shell {
-            max-width: 1240px; width: 100%; margin: 20px auto 32px auto;
-            padding: 0 18px; display: grid; grid-template-columns: 300px 1fr; gap: 20px;
+            max-width: 1240px; width: 100%; margin: 16px auto 28px auto;
+            padding: 0 14px; display: grid; grid-template-columns: 300px 1fr; gap: 18px;
         }
         .checklist-panel {
             background: #fff; border-radius: 18px; padding: 18px;
@@ -153,31 +182,33 @@
         .checklist-item i { color: #9ca3af; }
         .checklist-item.done i { color: #16a34a; }
 
-        .form-card { background: #fff; border-radius: 18px; padding: 24px; border: 1px solid var(--border-soft); }
+        .form-card { background: #fff; border-radius: 18px; padding: 20px; border: 1px solid var(--border-soft); }
         .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
         .form-group { display: flex; flex-direction: column; }
         .form-group.full { grid-column: 1 / -1; }
         .form-group label { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 14px;
+            width: 100%;
         }
 
         .user-top-nav {
             background: #fff; border-bottom: 2px solid var(--border-soft);
-            padding: 8px 22px; display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 200;
+            padding: 8px 18px; display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; position: sticky; top: 0; z-index: 200;
         }
         .user-nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .u-nav-btn {
-            background: transparent; border: none; padding: 8px 14px; border-radius: 22px;
-            font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+            background: transparent; border: none; padding: 7px 13px; border-radius: 22px;
+            font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
             display: inline-flex; align-items: center; gap: 6px; color: var(--text-dark);
+            white-space: nowrap;
         }
         .u-nav-btn.active { background: var(--forest-main); color: #fff; }
 
         .user-dash-shell {
-            max-width: 1360px; width: 100%; margin: 18px auto 24px auto;
-            padding: 0 18px; display: grid; grid-template-columns: 245px 1fr; gap: 18px; flex: 1;
+            max-width: 1360px; width: 100%; margin: 16px auto 24px auto;
+            padding: 0 14px; display: grid; grid-template-columns: 245px 1fr; gap: 18px; flex: 1;
         }
         .user-sidebar {
             background: linear-gradient(180deg, #0b662f 0%, #064b22 60%, #043819 100%);
@@ -185,9 +216,9 @@
             display: flex; flex-direction: column; align-items: center; height: fit-content;
         }
         .u-avatar-ring {
-            width: 106px; height: 106px; border-radius: 50%; border: 3px solid #fff;
+            width: 96px; height: 96px; border-radius: 50%; border: 3px solid #fff;
             background: #e6f7ec; display: flex; align-items: center; justify-content: center;
-            overflow: hidden; margin-bottom: 8px; color: var(--forest-main); font-size: 38px;
+            overflow: hidden; margin-bottom: 8px; color: var(--forest-main); font-size: 36px;
         }
         .u-avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: none; }
 
@@ -200,19 +231,19 @@
         .u-side-btn:hover { background: rgba(255,255,255,0.12); }
         .u-side-btn.active { background: #dcfce7; color: var(--forest-dark); font-weight: 700; }
 
-        .u-tab-section { display: none; flex-direction: column; gap: 16px; }
+        .u-tab-section { display: none; flex-direction: column; gap: 14px; }
         .u-tab-section.active-tab { display: flex; }
 
-        .u-hero-grid { display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
+        .u-hero-grid { display: grid; grid-template-columns: 1fr 220px; gap: 14px; }
         .u-hero-banner {
             background: linear-gradient(110deg, #dcfce7 0%, #bbf7d0 100%);
-            border-radius: 18px; padding: 18px; border: 1px solid var(--border-soft);
-            display: flex; align-items: center; gap: 18px;
+            border-radius: 18px; padding: 16px; border: 1px solid var(--border-soft);
+            display: flex; align-items: center; gap: 16px;
         }
         .u-hero-photo {
-            width: 138px; height: 158px; border-radius: 14px; background: #fff;
+            width: 112px; height: 128px; border-radius: 14px; background: #fff;
             border: 3px solid #fff; overflow: hidden; display: flex; align-items: center;
-            justify-content: center; flex-shrink: 0; color: var(--forest-main); font-size: 46px;
+            justify-content: center; flex-shrink: 0; color: var(--forest-main); font-size: 40px;
         }
         .u-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: none; }
 
@@ -222,18 +253,18 @@
             text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
 
-        .u-mid-grid { display: grid; grid-template-columns: 1fr 270px; gap: 16px; }
-        .u-bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 16px; }
+        .u-mid-grid { display: grid; grid-template-columns: 1fr 270px; gap: 14px; }
+        .u-bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 14px; }
         .white-card {
-            background: #fff; border-radius: 16px; padding: 18px;
+            background: #fff; border-radius: 16px; padding: 16px;
             border: 1px solid var(--border-soft); box-shadow: 0 4px 12px rgba(12,107,50,0.05);
         }
         .green-pill-header {
             display: inline-flex; align-items: center; gap: 8px;
             background: linear-gradient(90deg, #0b662f, #15803d);
-            color: #fff; padding: 5px 16px; border-radius: 20px; font-size: 14.5px; font-weight: 700; margin-bottom: 14px;
+            color: #fff; padding: 5px 14px; border-radius: 20px; font-size: 14px; font-weight: 700; margin-bottom: 12px;
         }
-        .info-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; font-size: 14px; }
+        .info-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; font-size: 13.5px; }
         .stat-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
         .stat-mini-box { background: #f7fcf8; border: 1px solid #dcf0e2; border-radius: 12px; padding: 10px 4px; cursor: pointer; }
 
@@ -246,7 +277,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
         .msg-row-card.unread-msg {
             background: #ecfdf5;
@@ -283,38 +314,39 @@
             border-left: 4px solid #facc15;
         }
         .admin-top-bar {
-            background: #084c24; color: #fff; padding: 10px 22px;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            background: #084c24; color: #fff; padding: 10px 18px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 200;
         }
         .admin-search-box {
             background: rgba(255,255,255,0.15); border-radius: 22px; padding: 6px 14px;
-            display: flex; align-items: center; gap: 8px; width: 340px; max-width: 100%;
+            display: flex; align-items: center; gap: 8px; width: 320px; max-width: 100%;
         }
-        .admin-search-box input { background: transparent; border: none; color: #fff; width: 100%; font-family: inherit; outline: none; }
+        .admin-search-box input { background: transparent; border: none; color: #fff; width: 100%; font-family: inherit; outline: none; font-size: 13.5px; }
         .admin-search-box input::placeholder { color: #d1fae5; }
 
-        .admin-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-        .kpi-card { border-radius: 14px; padding: 16px; color: #fff; display: flex; align-items: center; gap: 14px; }
+        .admin-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+        .kpi-card { border-radius: 14px; padding: 14px; color: #fff; display: flex; align-items: center; gap: 12px; }
         .kpi-green { background: linear-gradient(135deg, #15803d, #065f46); }
         .kpi-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
         .kpi-orange { background: linear-gradient(135deg, #f97316, #ea580c); }
         .kpi-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
         .kpi-ico {
-            width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.22);
-            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.22);
+            display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
         }
 
-        .admin-main-grid { display: grid; grid-template-columns: 1fr 310px; gap: 16px; align-items: start; }
+        .admin-main-grid { display: grid; grid-template-columns: 1fr 310px; gap: 14px; align-items: start; }
         .admin-panel-hdr {
             background: linear-gradient(90deg, #0b5c2b, #15803d); color: #fff;
-            padding: 9px 16px; border-radius: 10px 10px 0 0; font-weight: 700;
-            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 14px; border-radius: 10px 10px 0 0; font-weight: 700;
+            display: flex; align-items: center; justify-content: space-between; font-size: 14px;
         }
-        .admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        .admin-table th, .admin-table td { padding: 10px 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .admin-table th, .admin-table td { padding: 9px 7px; border-bottom: 1px solid #e5e7eb; text-align: left; }
         .admin-table th { background: #f3faf5; color: var(--forest-dark); }
         .mini-user-pic {
-            width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+            width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
             background: #dcfce7; display: inline-flex; align-items: center; justify-content: center; color: var(--forest-main);
         }
 
@@ -322,33 +354,121 @@
         .a-tab-view.active-a-tab { display: block; }
 
         .dark-footer {
-            background: #05441f; color: #fff; padding: 11px 24px;
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px;
+            background: #05441f; color: #fff; padding: 11px 18px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px;
         }
 
         @media (max-width: 1050px) {
-            .user-dash-shell, .admin-layout, .u-hero-grid, .u-mid-grid, .u-bottom-grid, .admin-main-grid, .admin-kpi-grid, .signup-shell, .hadith-grid, .match-pair-grid {
+            .user-dash-shell, .admin-layout, .u-hero-grid, .u-mid-grid, .u-bottom-grid, .admin-main-grid, .signup-shell, .hadith-grid, .match-pair-grid {
                 grid-template-columns: 1fr;
             }
             .info-pair-grid, .form-grid-2 { grid-template-columns: 1fr; }
         }
 
+        /* ================= মোবাইল ফোন রেসপন্সিভ অপ্টিমাইজেশন ================= */
         @media (max-width: 768px) {
-            .checklist-panel {
-                display: none !important;
+            .checklist-panel { display: none !important; }
+
+            .mobile-menu-trigger { display: inline-flex; }
+
+            .user-top-nav {
+                padding: 8px 12px;
+                gap: 8px;
             }
-            .signup-shell {
-                grid-template-columns: 1fr;
-                margin: 12px auto 24px auto;
-                padding: 0 12px;
+            .user-top-nav .brand-logo > div > div:first-child { font-size: 16px; }
+            .user-top-nav .brand-logo > div > div:last-child { display: none; }
+            .user-top-nav .btn-outline { padding: 6px 10px; font-size: 12px; }
+
+            /* ফোনের টপ নেভিগেশন লিংক হরাইজন্টাল স্ক্রলবার */
+            .user-nav-links {
+                order: 3;
+                width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding: 4px 2px 2px 2px;
+                gap: 6px;
+                scrollbar-width: none;
             }
-            .form-card {
-                padding: 16px;
+            .user-nav-links::-webkit-scrollbar { display: none; }
+            .u-nav-btn {
+                padding: 6px 11px;
+                font-size: 12.5px;
+                background: #f3faf5;
+                border: 1px solid var(--border-soft);
             }
+
+            /* ইউজার সাইডবার ফোনে স্লাইড-ইন ড্রয়ার */
+            .user-dash-shell {
+                margin: 10px auto 18px auto;
+                padding: 0 10px;
+                gap: 12px;
+            }
+            .user-sidebar {
+                position: fixed;
+                top: 0;
+                left: -290px;
+                width: 275px;
+                max-width: 82vw;
+                height: 100vh;
+                border-radius: 0 18px 18px 0;
+                z-index: 400;
+                overflow-y: auto;
+                transition: left 0.25s ease;
+            }
+            .user-sidebar.mobile-open { left: 0; }
+
+            .u-hero-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 14px;
+                gap: 12px;
+            }
+            .u-hero-banner h2 { justify-content: center; font-size: 20px !important; }
+            .u-hero-banner > div:last-child > div:last-child { justify-content: center; }
+
+            /* অ্যাডমিন সাইডবার ফোনে স্লাইড-ইন ড্রয়ার */
+            .admin-sidebar {
+                position: fixed;
+                top: 0;
+                left: -290px;
+                width: 275px;
+                max-width: 82vw;
+                height: 100vh;
+                z-index: 400;
+                overflow-y: auto;
+                transition: left 0.25s ease;
+            }
+            .admin-sidebar.mobile-open { left: 0; }
+
+            .admin-top-bar { padding: 8px 12px; }
+            .admin-search-box {
+                order: 3;
+                width: 100%;
+                padding: 6px 12px;
+            }
+
+            .admin-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .kpi-card { padding: 10px; gap: 8px; border-radius: 12px; }
+            .kpi-ico { width: 34px; height: 34px; font-size: 14px; }
+            .kpi-card > div > div:first-child { font-size: 19px !important; }
+            .kpi-card > div > div:last-child { font-size: 11.5px !important; }
+
+            .admin-table th, .admin-table td { padding: 8px 5px; font-size: 12px; }
+            .btn-blue, .btn-red { padding: 5px 7px; font-size: 11px; }
+
+            .signup-shell { margin: 10px auto 22px auto; padding: 0 10px; }
+            .form-card { padding: 14px; }
+            .msg-row-card { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
+
+    <div id="mobileDrawerBackdrop" class="drawer-backdrop" onclick="closeMobileDrawers()"></div>
 
     <!-- ================= ১. হোম পেজ (#/home) ================= -->
     <div id="page-home" class="route-page active-page">
@@ -356,11 +476,11 @@
             <div class="brand-logo" onclick="navigateTo('/home')">
                 <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
                 <div>
-                    <div style="font-size:20px; font-weight:700; color:var(--forest-dark); line-height:1.1;">Nayan Matchmaking</div>
-                    <div style="font-size:12px; color:var(--text-muted);">জীবনের সঙ্গী খুঁজে নিন</div>
+                    <div style="font-size:18px; font-weight:700; color:var(--forest-dark); line-height:1.1;">Nayan Matchmaking</div>
+                    <div style="font-size:11.5px; color:var(--text-muted);">জীবনের সঙ্গী খুঁজে নিন</div>
                 </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn-outline" style="background:#fef9c3; border-color:var(--gold-accent);" id="langBtn" onclick="toggleLang()">
                     <i class="fa-solid fa-language"></i> English
                 </button>
@@ -369,8 +489,8 @@
             </div>
         </header>
 
-        <div style="max-width:1100px; margin:28px auto 18px auto; padding:0 20px; text-align:center;">
-            <h1 style="color:var(--forest-dark); margin:0 0 12px 0;" data-bn="আপনার পছন্দের দ্বীনদার ও মানানসই জীবনসঙ্গী খুঁজুন" data-en="Find a Righteous & Compatible Life Partner">
+        <div style="max-width:1100px; margin:22px auto 14px auto; padding:0 16px; text-align:center;">
+            <h1 style="color:var(--forest-dark); margin:0 0 12px 0; font-size:24px;" data-bn="আপনার পছন্দের দ্বীনদার ও মানানসই জীবনসঙ্গী খুঁজুন" data-en="Find a Righteous & Compatible Life Partner">
                 আপনার পছন্দের দ্বীনদার ও মানানসই জীবনসঙ্গী খুঁজুন
             </h1>
             <div class="white-card" style="text-align:left; border-left:5px solid var(--forest-main);">
@@ -419,15 +539,15 @@
         <header class="landing-nav">
             <div class="brand-logo" onclick="navigateTo('/home')">
                 <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
-                <strong style="font-size:20px; color:var(--forest-dark);">Nayan Matchmaking</strong>
+                <strong style="font-size:18px; color:var(--forest-dark);">Nayan Matchmaking</strong>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:6px;">
                 <button class="btn-outline" onclick="navigateTo('/home')"><i class="fa-solid fa-house"></i> হোম</button>
                 <button class="btn-green" onclick="navigateTo('/signup')"><i class="fa-solid fa-user-plus"></i> নতুন অ্যাকাউন্ট</button>
             </div>
         </header>
 
-        <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:24px 16px;">
+        <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:20px 14px;">
             <div class="white-card" style="width:100%; max-width:430px; border-top:6px solid var(--forest-main);">
                 <h2 style="margin:0 0 6px 0; color:var(--forest-dark);"><i class="fa-solid fa-key"></i> ইউজার লগইন</h2>
                 <p style="margin:0 0 16px 0; font-size:13.5px; color:var(--text-muted);">অ্যাকাউন্ট খোলার সময় দেওয়া ফোন নম্বর বা জিমেইল/ইমেইল এবং পিন দিয়ে যেকোনো ডিভাইস থেকে লগইন করুন।</p>
@@ -453,9 +573,9 @@
         <header class="landing-nav">
             <div class="brand-logo" onclick="navigateTo('/home')">
                 <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
-                <strong style="font-size:20px; color:var(--forest-dark);">Nayan Matchmaking</strong>
+                <strong style="font-size:18px; color:var(--forest-dark);">Nayan Matchmaking</strong>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:6px;">
                 <button class="btn-outline" onclick="navigateTo('/home')"><i class="fa-solid fa-house"></i> হোম</button>
                 <button class="btn-outline" onclick="navigateTo('/login')"><i class="fa-solid fa-key"></i> লগইন</button>
             </div>
@@ -477,13 +597,13 @@
             </aside>
 
             <div class="form-card">
-                <h2 style="margin:0 0 14px 0; color:var(--forest-dark);"><i class="fa-solid fa-user-plus"></i> নতুন বায়োডাটা ও অ্যাকাউন্ট তৈরি করুন</h2>
+                <h2 style="margin:0 0 14px 0; color:var(--forest-dark); font-size:20px;"><i class="fa-solid fa-user-plus"></i> নতুন বায়োডাটা ও অ্যাকাউন্ট তৈরি করুন</h2>
                 <form id="signupForm" onsubmit="handleSignupSubmit(event)">
                     <label style="display:flex; flex-direction:column; align-items:center; background:#f4fbf6; border:2px dashed #52b788; border-radius:14px; padding:14px; margin-bottom:16px; cursor:pointer;">
-                        <div style="width:105px; height:105px; border-radius:50%; background:#fff; border:3px solid var(--forest-main); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+                        <div style="width:100px; height:100px; border-radius:50%; background:#fff; border:3px solid var(--forest-main); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                             <img id="signupPreviewImg" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Preview">
                             <span id="signupPreviewIcon" style="text-align:center; color:var(--forest-main); font-size:12px;">
-                                <i class="fa-solid fa-camera" style="font-size:24px; display:block;"></i>ছবি খালি
+                                <i class="fa-solid fa-camera" style="font-size:22px; display:block;"></i>ছবি খালি
                             </span>
                         </div>
                         <span class="btn-green"><i class="fa-solid fa-cloud-arrow-up"></i> ImgBB-তে ছবি আপলোড ও প্রিভিউ</span>
@@ -529,35 +649,40 @@
     <!-- ================= ৪. ইউজার ড্যাশবোর্ড পেজ (#/dashboard) ================= -->
     <div id="page-dashboard" class="route-page">
         <header class="user-top-nav">
-            <div class="brand-logo" onclick="switchUserTab('uTabDashboard')">
-                <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
-                <div>
-                    <div style="font-size:19px; font-weight:700; color:var(--forest-dark); line-height:1.1;">Nayan Matchmaking</div>
-                    <div style="font-size:11.5px; color:var(--text-muted);">জীবনের সঙ্গী খুঁজে নিন</div>
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <button type="button" class="mobile-menu-trigger" onclick="toggleUserDrawer()" aria-label="মেনু">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="brand-logo" onclick="switchUserTab('uTabDashboard')">
+                    <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
+                    <div>
+                        <div style="font-size:18px; font-weight:700; color:var(--forest-dark); line-height:1.1;">Nayan Matchmaking</div>
+                        <div style="font-size:11px; color:var(--text-muted);">জীবনের সঙ্গী খুঁজে নিন</div>
+                    </div>
                 </div>
             </div>
 
-            <nav class="user-nav-links">
-                <button class="u-nav-btn active" data-utab="uTabDashboard" onclick="switchUserTab('uTabDashboard')"><i class="fa-solid fa-house"></i> হোম</button>
-                <button class="u-nav-btn" data-utab="uTabMatches" onclick="switchUserTab('uTabMatches')"><i class="fa-solid fa-heart"></i> ম্যাচ খুঁজুন</button>
-                <button class="u-nav-btn" data-utab="uTabBiodata" onclick="switchUserTab('uTabBiodata')"><i class="fa-solid fa-user"></i> আমার প্রোফাইল</button>
-                <button class="u-nav-btn" data-utab="uTabMessages" onclick="openUserMessagesTab()">
-                    <i class="fa-solid fa-envelope"></i> বার্তা <span class="unread-badge hidden-badge" id="uTopMsgBadge">0</span>
-                </button>
-                <button class="u-nav-btn" data-utab="uTabSettings" onclick="switchUserTab('uTabSettings')"><i class="fa-solid fa-gear"></i> সেটিংস</button>
-            </nav>
-
-            <div style="display:flex; align-items:center; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                 <button style="position:relative; background:none; border:none; font-size:18px; color:var(--forest-dark); cursor:pointer;" onclick="openUserMessagesTab()" title="নতুন বার্তা ও বিজ্ঞপ্তি">
                     <i class="fa-solid fa-bell"></i>
                     <span class="unread-badge hidden-badge" id="uBellBadge" style="position:absolute; top:-6px; right:-8px;">0</span>
                 </button>
                 <button class="btn-outline" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
             </div>
+
+            <nav class="user-nav-links">
+                <button class="u-nav-btn active" data-utab="uTabDashboard" onclick="switchUserTab('uTabDashboard')"><i class="fa-solid fa-house"></i> হোম</button>
+                <button class="u-nav-btn" data-utab="uTabMatches" onclick="switchUserTab('uTabMatches')"><i class="fa-solid fa-heart"></i> ম্যাচ খুঁজুন</button>
+                <button class="u-nav-btn" data-utab="uTabBiodata" onclick="switchUserTab('uTabBiodata')"><i class="fa-solid fa-user"></i> প্রোফাইল</button>
+                <button class="u-nav-btn" data-utab="uTabMessages" onclick="openUserMessagesTab()">
+                    <i class="fa-solid fa-envelope"></i> বার্তা <span class="unread-badge hidden-badge" id="uTopMsgBadge">0</span>
+                </button>
+                <button class="u-nav-btn" data-utab="uTabSettings" onclick="switchUserTab('uTabSettings')"><i class="fa-solid fa-gear"></i> সেটিংস</button>
+            </nav>
         </header>
 
         <div class="user-dash-shell">
-            <aside class="user-sidebar">
+            <aside id="userDrawerSidebar" class="user-sidebar">
                 <div class="u-avatar-ring">
                     <i class="fa-solid fa-user-tie" id="uSideFallback"></i>
                     <img id="uSideImg" alt="User">
@@ -567,19 +692,19 @@
                     <i class="fa-solid fa-crown"></i> প্রিমিয়াম সদস্য
                 </div>
 
-                <button class="u-side-btn active" data-utab="uTabDashboard" onclick="switchUserTab('uTabDashboard')"><span><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span></button>
-                <button class="u-side-btn" data-utab="uTabBiodata" onclick="switchUserTab('uTabBiodata')"><span><i class="fa-solid fa-user"></i> আমার বায়োডাটা</span></button>
-                <button class="u-side-btn" data-utab="uTabEdit" onclick="switchUserTab('uTabEdit')"><span><i class="fa-solid fa-pen-to-square"></i> প্রোফাইল এডিট</span></button>
-                <button class="u-side-btn" data-utab="uTabMatches" onclick="switchUserTab('uTabMatches')">
+                <button class="u-side-btn active" data-utab="uTabDashboard" onclick="switchUserTab('uTabDashboard'); closeMobileDrawers();"><span><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span></button>
+                <button class="u-side-btn" data-utab="uTabBiodata" onclick="switchUserTab('uTabBiodata'); closeMobileDrawers();"><span><i class="fa-solid fa-user"></i> আমার বায়োডাটা</span></button>
+                <button class="u-side-btn" data-utab="uTabEdit" onclick="switchUserTab('uTabEdit'); closeMobileDrawers();"><span><i class="fa-solid fa-pen-to-square"></i> প্রোফাইল এডিট</span></button>
+                <button class="u-side-btn" data-utab="uTabMatches" onclick="switchUserTab('uTabMatches'); closeMobileDrawers();">
                     <span><i class="fa-solid fa-heart"></i> আমার ম্যাচসমূহ</span>
                     <span class="unread-badge hidden-badge" id="uSideMatchBadge">0</span>
                 </button>
-                <button class="u-side-btn" data-utab="uTabMessages" onclick="openUserMessagesTab()">
+                <button class="u-side-btn" data-utab="uTabMessages" onclick="openUserMessagesTab(); closeMobileDrawers();">
                     <span><i class="fa-solid fa-envelope"></i> বার্তা</span>
                     <span class="unread-badge hidden-badge" id="uSideMsgBadge">0</span>
                 </button>
-                <button class="u-side-btn" data-utab="uTabMessages" onclick="openUserMessagesTab()"><span><i class="fa-solid fa-bell"></i> নোটিফিকেশন</span></button>
-                <button class="u-side-btn" data-utab="uTabSettings" onclick="switchUserTab('uTabSettings')"><span><i class="fa-solid fa-gear"></i> সেটিংস</span></button>
+                <button class="u-side-btn" data-utab="uTabMessages" onclick="openUserMessagesTab(); closeMobileDrawers();"><span><i class="fa-solid fa-bell"></i> নোটিফিকেশন</span></button>
+                <button class="u-side-btn" data-utab="uTabSettings" onclick="switchUserTab('uTabSettings'); closeMobileDrawers();"><span><i class="fa-solid fa-gear"></i> সেটিংস</span></button>
                 <button class="u-side-btn" onclick="logoutUser()"><span><i class="fa-solid fa-right-from-bracket"></i> লগআউট</span></button>
 
                 <div style="margin-top:16px; width:100%; text-align:center; background:rgba(255,255,255,0.08); border-radius:12px; padding:12px 8px;">
@@ -597,13 +722,13 @@
                                 <img id="uHeroImg" alt="Profile">
                             </div>
                             <div>
-                                <h2 style="margin:0 0 4px 0; font-size:24px; display:flex; align-items:center; gap:8px;">
+                                <h2 style="margin:0 0 4px 0; font-size:22px; display:flex; align-items:center; gap:8px;">
                                     <span id="uHeroName">-</span>
-                                    <i class="fa-solid fa-circle-check" style="color:#16a34a; font-size:19px;"></i>
+                                    <i class="fa-solid fa-circle-check" style="color:#16a34a; font-size:18px;"></i>
                                 </h2>
-                                <div style="font-weight:700; color:#14532d; margin-bottom:6px;"><i class="fa-solid fa-crown" style="color:#eab308;"></i> প্রিমিয়াম সদস্য</div>
-                                <p id="uHeroQuote" style="margin:0 0 12px 0; font-style:italic; color:#1f2937;">-</p>
-                                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <div style="font-weight:700; color:#14532d; margin-bottom:6px; font-size:13.5px;"><i class="fa-solid fa-crown" style="color:#eab308;"></i> প্রিমিয়াম সদস্য</div>
+                                <p id="uHeroQuote" style="margin:0 0 12px 0; font-style:italic; color:#1f2937; font-size:13.5px;">-</p>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                     <button class="btn-green" onclick="openUserMessagesTab()"><i class="fa-solid fa-comment-dots"></i> বার্তা পাঠান / দেখুন</button>
                                     <button class="btn-outline" onclick="switchUserTab('uTabEdit')"><i class="fa-solid fa-pen"></i> তথ্য এডিট করুন</button>
                                 </div>
@@ -611,7 +736,7 @@
                         </div>
 
                         <div class="u-verified-box">
-                            <div style="width:50px; height:50px; border-radius:50%; background:#16a34a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:8px;">
+                            <div style="width:46px; height:46px; border-radius:50%; background:#16a34a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:8px;">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
                             <strong style="color:#0b5c2b;">প্রোফাইল যাচাইকৃত</strong>
@@ -645,7 +770,7 @@
                     <div class="u-bottom-grid">
                         <div class="white-card">
                             <div class="green-pill-header"><i class="fa-solid fa-house-chimney"></i> পারিবারিক তথ্য</div>
-                            <div id="uFamilyList" style="font-size:14px; line-height:1.8;"></div>
+                            <div id="uFamilyList" style="font-size:13.5px; line-height:1.8;"></div>
                         </div>
 
                         <div class="white-card">
@@ -679,11 +804,11 @@
 
                 <div id="uTabBiodata" class="u-tab-section">
                     <div class="white-card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
                             <div class="green-pill-header" style="margin:0;"><i class="fa-solid fa-file-lines"></i> সম্পূর্ণ বায়োডাটা</div>
                             <button class="btn-green" onclick="window.print()"><i class="fa-solid fa-print"></i> প্রিন্ট</button>
                         </div>
-                        <div id="uFullBiodataView" style="line-height:1.9; font-size:14.5px;"></div>
+                        <div id="uFullBiodataView" style="line-height:1.9; font-size:14px;"></div>
                     </div>
                 </div>
 
@@ -699,10 +824,10 @@
                         <div class="green-pill-header"><i class="fa-solid fa-envelope"></i> বার্তা ইনবক্স ও সরাসরি মেসেজিং</div>
                         <div id="uMessagesContainer"></div>
                         <form onsubmit="userSendMessage(event)" style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-                            <select id="uMsgRecipientSelect" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; min-width:210px;">
+                            <select id="uMsgRecipientSelect" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; min-width:200px; flex:1;">
                                 <option value="__ADMIN__">অ্যাডমিন / ম্যাচ টিম</option>
                             </select>
-                            <input type="text" id="uReplyInput" placeholder="যাকে মেসেজ পাঠাতে চান তার জন্য বার্তা লিখুন..." style="flex:1; min-width:220px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;" required>
+                            <input type="text" id="uReplyInput" placeholder="যাকে মেসেজ পাঠাতে চান তার জন্য বার্তা লিখুন..." style="flex:2; min-width:200px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;" required>
                             <button type="submit" class="btn-green"><i class="fa-solid fa-paper-plane"></i> বার্তা পাঠান</button>
                         </form>
                     </div>
@@ -751,7 +876,7 @@
     <!-- ================= ৫. অ্যাডমিন প্যানেল পেজ (#/admin) ================= -->
     <div id="page-admin" class="route-page">
         <div class="admin-layout">
-            <aside class="admin-sidebar">
+            <aside id="adminDrawerSidebar" class="admin-sidebar">
                 <div>
                     <div style="display:flex; align-items:center; gap:10px; padding:6px 8px 16px 8px; border-bottom:1px solid rgba(255,255,255,0.15); margin-bottom:12px;">
                         <div class="brand-circle"><i class="fa-solid fa-heart"></i></div>
@@ -761,15 +886,15 @@
                         </div>
                     </div>
 
-                    <button class="a-side-btn active" data-atab="aTabDash" onclick="switchAdminTab('aTabDash')"><span><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span></button>
-                    <button class="a-side-btn" onclick="navigateTo('/signup')"><span><i class="fa-solid fa-user-plus"></i> নতুন ক্লায়েন্ট যোগ করুন</span></button>
-                    <button class="a-side-btn" data-atab="aTabSendMatch" onclick="switchAdminTab('aTabSendMatch')"><span><i class="fa-solid fa-heart"></i> ম্যাচ ম্যানেজমেন্ট</span></button>
-                    <button class="a-side-btn" data-atab="aTabSendMsg" onclick="openAdminMessagesTab()">
+                    <button class="a-side-btn active" data-atab="aTabDash" onclick="switchAdminTab('aTabDash'); closeMobileDrawers();"><span><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span></button>
+                    <button class="a-side-btn" onclick="closeMobileDrawers(); navigateTo('/signup');"><span><i class="fa-solid fa-user-plus"></i> নতুন ক্লায়েন্ট যোগ করুন</span></button>
+                    <button class="a-side-btn" data-atab="aTabSendMatch" onclick="switchAdminTab('aTabSendMatch'); closeMobileDrawers();"><span><i class="fa-solid fa-heart"></i> ম্যাচ ম্যানেজমেন্ট</span></button>
+                    <button class="a-side-btn" data-atab="aTabSendMsg" onclick="openAdminMessagesTab(); closeMobileDrawers();">
                         <span><i class="fa-solid fa-envelope"></i> বার্তা পরিচালনা</span>
                         <span class="unread-badge hidden-badge" id="adminSideMsgBadge">0</span>
                     </button>
-                    <button class="a-side-btn" data-atab="aTabBroadcast" onclick="switchAdminTab('aTabBroadcast')"><span><i class="fa-solid fa-bullhorn"></i> সবাইকে মেসেজ পাঠান</span></button>
-                    <button class="a-side-btn" data-atab="aTabAdminProfile" onclick="switchAdminTab('aTabAdminProfile')"><span><i class="fa-solid fa-user-shield"></i> অ্যাডমিন প্রোফাইল ও পিন</span></button>
+                    <button class="a-side-btn" data-atab="aTabBroadcast" onclick="switchAdminTab('aTabBroadcast'); closeMobileDrawers();"><span><i class="fa-solid fa-bullhorn"></i> সবাইকে মেসেজ পাঠান</span></button>
+                    <button class="a-side-btn" data-atab="aTabAdminProfile" onclick="switchAdminTab('aTabAdminProfile'); closeMobileDrawers();"><span><i class="fa-solid fa-user-shield"></i> অ্যাডমিন প্রোফাইল ও পিন</span></button>
                     <button class="a-side-btn" onclick="logoutUser()"><span><i class="fa-solid fa-right-from-bracket"></i> লগআউট</span></button>
                 </div>
 
@@ -779,47 +904,54 @@
                 </div>
             </aside>
 
-            <div style="display:flex; flex-direction:column; min-height:100vh;">
+            <div style="display:flex; flex-direction:column; min-height:100vh; min-width:0;">
                 <header class="admin-top-bar">
-                    <div class="admin-search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="adminSearchInput" placeholder="ক্লায়েন্টের নাম, ইমেইল বা ফোন নম্বর দিয়ে খুঁজুন..." oninput="filterAdminClients()">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <button type="button" class="mobile-menu-trigger" onclick="toggleAdminDrawer()" aria-label="অ্যাডমিন মেনু">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <strong style="font-size:15px; color:#fef08a;">অ্যাডমিন প্যানেল</strong>
                     </div>
 
-                    <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
                         <button style="position:relative; background:none; border:none; color:#fff; font-size:18px; cursor:pointer;" onclick="openAdminMessagesTab()">
                             <i class="fa-solid fa-bell"></i>
                             <span class="unread-badge hidden-badge" id="adminTopBellBadge" style="position:absolute; top:-6px; right:-8px;">0</span>
                         </button>
                         <div style="display:flex; align-items:center; gap:8px; cursor:pointer;" onclick="switchAdminTab('aTabAdminProfile')">
-                            <div style="width:36px; height:36px; border-radius:50%; background:#dcfce7; color:var(--forest-dark); display:flex; align-items:center; justify-content:center; font-weight:700;">
+                            <div style="width:34px; height:34px; border-radius:50%; background:#dcfce7; color:var(--forest-dark); display:flex; align-items:center; justify-content:center; font-weight:700;">
                                 <i class="fa-solid fa-user-shield"></i>
                             </div>
                             <div>
-                                <div style="font-size:13.5px; font-weight:700; line-height:1.1;" id="adminTopName">অ্যাডমিন</div>
+                                <div style="font-size:13px; font-weight:700; line-height:1.1;" id="adminTopName">অ্যাডমিন</div>
                                 <div style="font-size:11px; color:#bbf7d0;" id="adminTopRole">সুপার অ্যাডমিন</div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="admin-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="adminSearchInput" placeholder="ক্লায়েন্টের নাম, ইমেইল বা ফোন নম্বর দিয়ে খুঁজুন..." oninput="filterAdminClients()">
+                    </div>
                 </header>
 
-                <div style="padding:18px 22px; flex:1;">
+                <div style="padding:14px 12px; flex:1;">
                     <div class="admin-kpi-grid">
                         <div class="kpi-card kpi-green">
                             <div class="kpi-ico"><i class="fa-solid fa-users"></i></div>
-                            <div><div style="font-size:24px; font-weight:700;" id="kpiTotalClients">0</div><div style="font-size:13px;">মোট ক্লায়েন্ট</div></div>
+                            <div><div style="font-size:22px; font-weight:700;" id="kpiTotalClients">0</div><div style="font-size:12.5px;">মোট ক্লায়েন্ট</div></div>
                         </div>
                         <div class="kpi-card kpi-blue">
                             <div class="kpi-ico"><i class="fa-solid fa-circle-check"></i></div>
-                            <div><div style="font-size:24px; font-weight:700;" id="kpiVerifiedClients">0</div><div style="font-size:13px;">যাচাইকৃত প্রোফাইল</div></div>
+                            <div><div style="font-size:22px; font-weight:700;" id="kpiVerifiedClients">0</div><div style="font-size:12.5px;">যাচাইকৃত প্রোফাইল</div></div>
                         </div>
                         <div class="kpi-card kpi-orange">
                             <div class="kpi-ico"><i class="fa-solid fa-heart"></i></div>
-                            <div><div style="font-size:24px; font-weight:700;" id="kpiTotalMatches">0</div><div style="font-size:13px;">ম্যাচ প্রস্তাবিত</div></div>
+                            <div><div style="font-size:22px; font-weight:700;" id="kpiTotalMatches">0</div><div style="font-size:12.5px;">ম্যাচ প্রস্তাবিত</div></div>
                         </div>
                         <div class="kpi-card kpi-purple">
                             <div class="kpi-ico"><i class="fa-solid fa-envelope"></i></div>
-                            <div><div style="font-size:24px; font-weight:700;" id="kpiTotalMessages">0</div><div style="font-size:13px;">মোট বার্তা</div></div>
+                            <div><div style="font-size:22px; font-weight:700;" id="kpiTotalMessages">0</div><div style="font-size:12.5px;">মোট বার্তা</div></div>
                         </div>
                     </div>
 
@@ -828,7 +960,7 @@
                             <div class="white-card" style="padding:0; overflow:hidden;">
                                 <div class="admin-panel-hdr">
                                     <span><i class="fa-solid fa-users"></i> সাম্প্রতিক নতুন ক্লায়েন্ট</span>
-                                    <span style="font-size:12px;">সব তথ্য লাইভ ডেটাবেস থেকে</span>
+                                    <span style="font-size:11.5px;">লাইভ ডেটাবেস</span>
                                 </div>
                                 <div style="overflow-x:auto;">
                                     <table class="admin-table">
@@ -849,7 +981,7 @@
 
                             <div class="white-card" style="padding:0; overflow:hidden;">
                                 <div class="admin-panel-hdr"><span><i class="fa-solid fa-user"></i> ক্লায়েন্ট প্রোফাইল</span></div>
-                                <div style="padding:16px; text-align:center;" id="adminClientPreviewBody">
+                                <div style="padding:14px; text-align:center;" id="adminClientPreviewBody">
                                     <p style="color:var(--text-muted); font-size:13.5px;">যেকোনো ক্লায়েন্টের "বিবরণ" বাটনে ক্লিক করলে এখানে সম্পূর্ণ তথ্য দেখাবে।</p>
                                 </div>
                             </div>
@@ -894,7 +1026,7 @@
                     </div>
 
                     <div id="aTabSendMsg" class="a-tab-view">
-                        <div class="white-card" style="margin-bottom:16px;">
+                        <div class="white-card" style="margin-bottom:14px;">
                             <div class="green-pill-header"><i class="fa-solid fa-paper-plane"></i> নির্দিষ্ট ক্লায়েন্টকে বার্তা পাঠান</div>
                             <form onsubmit="adminSendMessageToClient(event)" class="form-grid-2">
                                 <div class="form-group"><label>ক্লায়েন্ট নির্বাচন করুন *</label><select id="msgTargetSelect" required></select></div>
@@ -921,7 +1053,7 @@
                     </div>
 
                     <div id="aTabAdminProfile" class="a-tab-view">
-                        <div class="white-card" style="margin-bottom:16px;">
+                        <div class="white-card" style="margin-bottom:14px;">
                             <div class="green-pill-header"><i class="fa-solid fa-user-shield"></i> অ্যাডমিন প্রোফাইল ও ডিটেইলস</div>
                             <form onsubmit="saveAdminOwnProfile(event)" class="form-grid-2">
                                 <div class="form-group"><label>অ্যাডমিনের নাম *</label><input type="text" id="admName" value="নয়ন ইসলাম" required></div>
@@ -990,6 +1122,34 @@
             return new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
         }
 
+        window.closeMobileDrawers = function() {
+            document.getElementById("userDrawerSidebar")?.classList.remove("mobile-open");
+            document.getElementById("adminDrawerSidebar")?.classList.remove("mobile-open");
+            document.getElementById("mobileDrawerBackdrop")?.classList.remove("open");
+        };
+
+        window.toggleUserDrawer = function() {
+            const sb = document.getElementById("userDrawerSidebar");
+            const bd = document.getElementById("mobileDrawerBackdrop");
+            const opening = !sb.classList.contains("mobile-open");
+            closeMobileDrawers();
+            if (opening) {
+                sb.classList.add("mobile-open");
+                bd.classList.add("open");
+            }
+        };
+
+        window.toggleAdminDrawer = function() {
+            const sb = document.getElementById("adminDrawerSidebar");
+            const bd = document.getElementById("mobileDrawerBackdrop");
+            const opening = !sb.classList.contains("mobile-open");
+            closeMobileDrawers();
+            if (opening) {
+                sb.classList.add("mobile-open");
+                bd.classList.add("open");
+            }
+        };
+
         async function getAdminPin() {
             try {
                 const res = await fetch(`${DB_URL}/adminProfile/pin.json`);
@@ -1001,6 +1161,7 @@
         }
 
         window.navigateTo = function(route) {
+            closeMobileDrawers();
             window.location.hash = "#" + route;
             syncRoutePage();
         };
@@ -1219,7 +1380,6 @@
             }
         };
 
-        // যেকোনো ডিভাইস থেকে ইমেইল/জিমেইল বা ফোন নম্বর এবং পিন দিয়ে লগইন
         window.handleLoginSubmit = async function(e) {
             e.preventDefault();
             const idVal = normalizeContactValue(document.getElementById("loginIdInput").value);
@@ -1791,10 +1951,12 @@
                     <td>${safe(u.age)}</td>
                     <td>${safe(u.profession)}</td>
                     <td>${safe(u.address)}</td>
-                    <td style="display:flex; gap:5px; flex-wrap:wrap;">
-                        <button class="btn-blue" onclick="quickMsgClient('${k}')"><i class="fa-solid fa-paper-plane"></i> বার্তা</button>
-                        <button class="btn-green" style="padding:5px 10px; border-radius:6px; font-size:12px;" onclick="inspectClientInAdmin('${k}')"><i class="fa-solid fa-eye"></i> বিবরণ</button>
-                        <button class="btn-red" onclick="deleteClientFromAdmin('${k}')"><i class="fa-solid fa-trash"></i></button>
+                    <td>
+                        <div style="display:flex; gap:5px; align-items:center; flex-wrap:nowrap;">
+                            <button class="btn-blue" onclick="quickMsgClient('${k}')"><i class="fa-solid fa-paper-plane"></i> বার্তা</button>
+                            <button class="btn-green" style="padding:5px 9px; border-radius:7px; font-size:12px;" onclick="inspectClientInAdmin('${k}')"><i class="fa-solid fa-eye"></i> বিবরণ</button>
+                            <button class="btn-red" onclick="deleteClientFromAdmin('${k}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
                     </td>
                 </tr>
             `).join("");
@@ -2024,6 +2186,7 @@
         };
 
         window.logoutUser = function() {
+            closeMobileDrawers();
             activeUserKey = null;
             activeUserObj = null;
             document.getElementById("page-admin").classList.remove("active-page");
