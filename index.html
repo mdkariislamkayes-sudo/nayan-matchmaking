@@ -60,6 +60,7 @@
             align-items: center;
             gap: 7px;
         }
+        .btn-green:disabled { opacity: 0.65; cursor: not-allowed; }
         .btn-outline {
             background: #fff;
             color: var(--forest-dark);
@@ -96,9 +97,11 @@
             border-radius: 6px;
             font-size: 12px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        /* হোম পেজ */
         .landing-nav {
             background: #fff;
             border-bottom: 2px solid var(--border-soft);
@@ -133,7 +136,6 @@
             padding: 10px; border-radius: 10px; margin-bottom: 10px; color: var(--forest-dark);
         }
 
-        /* সাইন-আপ চেকলিস্ট ও ফর্ম */
         .signup-shell {
             max-width: 1240px; width: 100%; margin: 20px auto 32px auto;
             padding: 0 18px; display: grid; grid-template-columns: 300px 1fr; gap: 20px;
@@ -160,7 +162,6 @@
             padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 14px;
         }
 
-        /* ইউজার ড্যাশবোর্ড */
         .user-top-nav {
             background: #fff; border-bottom: 2px solid var(--border-soft);
             padding: 8px 22px; display: flex; align-items: center; justify-content: space-between;
@@ -236,7 +237,35 @@
         .stat-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
         .stat-mini-box { background: #f7fcf8; border: 1px solid #dcf0e2; border-radius: 12px; padding: 10px 4px; cursor: pointer; }
 
-        /* অ্যাডমিন প্যানেল */
+        .msg-row-card {
+            background: #f9fafb;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .msg-row-card.unread-msg {
+            background: #ecfdf5;
+            border-color: #86efac;
+        }
+
+        .match-pair-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .match-box-card {
+            background: #f7fcf8;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
         .admin-layout { display: grid; grid-template-columns: 255px 1fr; min-height: 100vh; }
         .admin-sidebar {
             background: linear-gradient(180deg, #074620 0%, #043216 100%);
@@ -298,13 +327,12 @@
         }
 
         @media (max-width: 1050px) {
-            .user-dash-shell, .admin-layout, .u-hero-grid, .u-mid-grid, .u-bottom-grid, .admin-main-grid, .admin-kpi-grid, .signup-shell, .hadith-grid {
+            .user-dash-shell, .admin-layout, .u-hero-grid, .u-mid-grid, .u-bottom-grid, .admin-main-grid, .admin-kpi-grid, .signup-shell, .hadith-grid, .match-pair-grid {
                 grid-template-columns: 1fr;
             }
             .info-pair-grid, .form-grid-2 { grid-template-columns: 1fr; }
         }
 
-        /* মোবাইল স্ক্রিনে সাইন-আপ চেকলিস্ট লিস্ট লুকানো */
         @media (max-width: 768px) {
             .checklist-panel {
                 display: none !important;
@@ -450,7 +478,7 @@
 
             <div class="form-card">
                 <h2 style="margin:0 0 14px 0; color:var(--forest-dark);"><i class="fa-solid fa-user-plus"></i> নতুন বায়োডাটা ও অ্যাকাউন্ট তৈরি করুন</h2>
-                <form onsubmit="handleSignupSubmit(event)">
+                <form id="signupForm" onsubmit="handleSignupSubmit(event)">
                     <label style="display:flex; flex-direction:column; align-items:center; background:#f4fbf6; border:2px dashed #52b788; border-radius:14px; padding:14px; margin-bottom:16px; cursor:pointer;">
                         <div style="width:105px; height:105px; border-radius:50%; background:#fff; border:3px solid var(--forest-main); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                             <img id="signupPreviewImg" style="width:100%; height:100%; object-fit:cover; display:none;" alt="Preview">
@@ -490,7 +518,7 @@
                         <div class="form-group full"><label>আমার সম্পর্কে *</label><textarea id="fAbout" rows="2" oninput="updateChecklist()" required></textarea></div>
                     </div>
 
-                    <button type="submit" class="btn-green" style="width:100%; justify-content:center; margin-top:16px; padding:11px;">
+                    <button type="submit" id="signupSubmitBtn" class="btn-green" style="width:100%; justify-content:center; margin-top:16px; padding:11px;">
                         <i class="fa-solid fa-circle-check"></i> অ্যাকাউন্ট তৈরি করুন ও ড্যাশবোর্ডে প্রবেশ করুন
                     </button>
                 </form>
@@ -668,10 +696,13 @@
 
                 <div id="uTabMessages" class="u-tab-section">
                     <div class="white-card">
-                        <div class="green-pill-header"><i class="fa-solid fa-envelope"></i> বার্তা ইনবক্স</div>
+                        <div class="green-pill-header"><i class="fa-solid fa-envelope"></i> বার্তা ইনবক্স ও সরাসরি মেসেজিং</div>
                         <div id="uMessagesContainer"></div>
-                        <form onsubmit="userSendReplyToAdmin(event)" style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-                            <input type="text" id="uReplyInput" placeholder="অ্যাডমিন বা ম্যাচ টিমকে আপনার বার্তা লিখুন..." style="flex:1; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;" required>
+                        <form onsubmit="userSendMessage(event)" style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                            <select id="uMsgRecipientSelect" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; min-width:210px;">
+                                <option value="__ADMIN__">অ্যাডমিন / ম্যাচ টিম</option>
+                            </select>
+                            <input type="text" id="uReplyInput" placeholder="যাকে মেসেজ পাঠাতে চান তার জন্য বার্তা লিখুন..." style="flex:1; min-width:220px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;" required>
                             <button type="submit" class="btn-green"><i class="fa-solid fa-paper-plane"></i> বার্তা পাঠান</button>
                         </form>
                     </div>
@@ -733,7 +764,7 @@
                     <button class="a-side-btn active" data-atab="aTabDash" onclick="switchAdminTab('aTabDash')"><span><i class="fa-solid fa-house"></i> ড্যাশবোর্ড</span></button>
                     <button class="a-side-btn" onclick="navigateTo('/signup')"><span><i class="fa-solid fa-user-plus"></i> নতুন ক্লায়েন্ট যোগ করুন</span></button>
                     <button class="a-side-btn" data-atab="aTabSendMatch" onclick="switchAdminTab('aTabSendMatch')"><span><i class="fa-solid fa-heart"></i> ম্যাচ ম্যানেজমেন্ট</span></button>
-                    <button class="a-side-btn" data-atab="aTabSendMsg" onclick="switchAdminTab('aTabSendMsg')">
+                    <button class="a-side-btn" data-atab="aTabSendMsg" onclick="openAdminMessagesTab()">
                         <span><i class="fa-solid fa-envelope"></i> বার্তা পরিচালনা</span>
                         <span class="unread-badge hidden-badge" id="adminSideMsgBadge">0</span>
                     </button>
@@ -756,7 +787,7 @@
                     </div>
 
                     <div style="display:flex; align-items:center; gap:14px;">
-                        <button style="position:relative; background:none; border:none; color:#fff; font-size:18px; cursor:pointer;" onclick="switchAdminTab('aTabSendMsg')">
+                        <button style="position:relative; background:none; border:none; color:#fff; font-size:18px; cursor:pointer;" onclick="openAdminMessagesTab()">
                             <i class="fa-solid fa-bell"></i>
                             <span class="unread-badge hidden-badge" id="adminTopBellBadge" style="position:absolute; top:-6px; right:-8px;">0</span>
                         </button>
@@ -825,15 +856,40 @@
                         </div>
                     </div>
 
+                    <!-- ম্যাচ ম্যানেজমেন্ট: দুইজন ইউজার সিলেক্ট করে পরস্পরের ডেটা পাঠানো -->
                     <div id="aTabSendMatch" class="a-tab-view">
                         <div class="white-card">
-                            <div class="green-pill-header"><i class="fa-solid fa-heart"></i> ক্লায়েন্টের "আমার ম্যাচসমূহ"-এ নতুন পাত্র/পাত্রী পাঠান</div>
-                            <form onsubmit="adminSendMatchToClient(event)" class="form-grid-2">
-                                <div class="form-group"><label>ক্লায়েন্ট নির্বাচন করুন *</label><select id="matchTargetSelect" required></select></div>
-                                <div class="form-group"><label>প্রস্তাবিত পাত্র/পাত্রীর নাম *</label><input type="text" id="matchCandName" required></div>
-                                <div class="form-group"><label>বয়স, শিক্ষা ও পেশা *</label><input type="text" id="matchCandInfo" required></div>
-                                <div class="form-group"><label>ঠিকানা ও সংক্ষিপ্ত বিবরণ *</label><input type="text" id="matchCandLocation" required></div>
-                                <div class="form-group full"><button type="submit" class="btn-green" style="width:fit-content;"><i class="fa-solid fa-paper-plane"></i> ম্যাচ প্রস্তাব পাঠান</button></div>
+                            <div class="green-pill-header"><i class="fa-solid fa-heart"></i> ম্যাচ মেকিং — দুইজন ইউজার সিলেক্ট করে পরস্পরের তথ্য পাঠান</div>
+                            <p style="margin:0 0 14px 0; font-size:13.5px; color:var(--text-muted);">
+                                নিচে প্রথম ইউজার ও দ্বিতীয় ইউজার নির্বাচন করুন। সেভ করলে প্রথম ইউজারের বায়োডাটা দ্বিতীয় ইউজারের "আমার ম্যাচসমূহ"-এ এবং দ্বিতীয় ইউজারের বায়োডাটা প্রথম ইউজারের "আমার ম্যাচসমূহ"-এ যুক্ত হবে।
+                            </p>
+                            <form onsubmit="adminPairMatchUsers(event)">
+                                <div class="match-pair-grid">
+                                    <div class="match-box-card">
+                                        <div class="form-group" style="margin-bottom:10px;">
+                                            <label>১ম ইউজার নির্বাচন করুন (যার তথ্য ২য় জনের কাছে যাবে) *</label>
+                                            <select id="matchUserOneSelect" onchange="renderMatchPairPreview()" required></select>
+                                        </div>
+                                        <div id="matchUserOnePreview" style="font-size:13px; color:var(--text-dark); line-height:1.6;">-</div>
+                                    </div>
+
+                                    <div class="match-box-card">
+                                        <div class="form-group" style="margin-bottom:10px;">
+                                            <label>২য় ইউজার নির্বাচন করুন (যার তথ্য ১ম জনের কাছে যাবে) *</label>
+                                            <select id="matchUserTwoSelect" onchange="renderMatchPairPreview()" required></select>
+                                        </div>
+                                        <div id="matchUserTwoPreview" style="font-size:13px; color:var(--text-dark); line-height:1.6;">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:14px;">
+                                    <label>অতিরিক্ত নোট / মন্তব্য (ঐচ্ছিক)</label>
+                                    <input type="text" id="matchPairNote" placeholder="যেমন: উভয় পক্ষের প্রোফাইল সামঞ্জস্যপূর্ণ মনে হয়েছে">
+                                </div>
+
+                                <button type="submit" class="btn-green">
+                                    <i class="fa-solid fa-right-left"></i> দুইজনের তথ্য পরস্পরের কাছে পাঠান
+                                </button>
                             </form>
                         </div>
                     </div>
@@ -917,11 +973,23 @@
         const DEFAULT_ADMIN_PASS = "admin2026";
 
         let uploadedPhotoUrl = "";
+        let isUploadingPhoto = false;
         let activeUserKey = null;
         let activeUserObj = null;
         let allClientsCache = {};
+        let currentUserTab = "uTabDashboard";
 
         const safe = (v, fb = "-") => (v === undefined || v === null || String(v).trim() === "" ? fb : String(v));
+
+        function normalizeArray(val) {
+            if (!val) return [];
+            if (Array.isArray(val)) return val.filter(Boolean);
+            return Object.values(val).filter(Boolean);
+        }
+
+        function formatNowTime() {
+            return new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+        }
 
         async function getAdminPin() {
             try {
@@ -961,8 +1029,9 @@
         function setBadgeCount(elId, count) {
             const el = document.getElementById(elId);
             if (!el) return;
-            if (count > 0) {
-                el.innerText = count;
+            const n = Number(count) || 0;
+            if (n > 0) {
+                el.innerText = n;
                 el.classList.remove("hidden-badge");
             } else {
                 el.innerText = "0";
@@ -983,45 +1052,101 @@
             setDone("chk-about", document.getElementById("fAbout").value.trim());
         };
 
+        function prepareImageForImgBB(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("ফাইল পড়া যায়নি"));
+                reader.onload = ev => {
+                    const dataUrl = ev.target.result;
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = 1280;
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressedUrl = canvas.toDataURL("image/jpeg", 0.85);
+                        resolve({
+                            previewSrc: compressedUrl,
+                            base64Data: compressedUrl.split(",")[1]
+                        });
+                    };
+                    img.onerror = () => {
+                        resolve({
+                            previewSrc: dataUrl,
+                            base64Data: String(dataUrl).split(",")[1] || ""
+                        });
+                    };
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadToImgBB(base64OrFile) {
+            const formData = new FormData();
+            formData.append("image", base64OrFile);
+
+            const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, {
+                method: "POST",
+                body: formData
+            });
+            const data = await res.json();
+            const directUrl = data?.data?.display_url || data?.data?.url;
+            if (!res.ok || !data?.success || !directUrl) {
+                throw new Error(data?.error?.message || "ImgBB আপলোড ব্যর্থ হয়েছে");
+            }
+            return directUrl;
+        }
+
         window.handlePhotoUpload = async function(e) {
-            const file = e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
 
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const img = document.getElementById("signupPreviewImg");
-                img.src = ev.target.result;
-                img.style.display = "block";
-                document.getElementById("signupPreviewIcon").style.display = "none";
-            };
-            reader.readAsDataURL(file);
-
             const st = document.getElementById("imgbbStatusText");
-            st.style.color = "#0c6b32";
-            st.innerText = "ImgBB-তে ছবি আপলোড হচ্ছে...";
+            const submitBtn = document.getElementById("signupSubmitBtn");
+            isUploadingPhoto = true;
+            uploadedPhotoUrl = "";
+            if (submitBtn) submitBtn.disabled = true;
 
-            const fd = new FormData();
-            fd.append("image", file);
+            st.style.color = "#0c6b32";
+            st.innerText = "ছবি প্রস্তুত ও ImgBB-তে আপলোড হচ্ছে...";
 
             try {
-                const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, {
-                    method: "POST",
-                    body: fd
-                });
-                const data = await res.json();
-                const directUrl = data?.data?.url || data?.data?.display_url;
+                const prepared = await prepareImageForImgBB(file);
+                const img = document.getElementById("signupPreviewImg");
+                img.src = prepared.previewSrc;
+                img.style.display = "block";
+                document.getElementById("signupPreviewIcon").style.display = "none";
 
-                if (data.success && directUrl) {
-                    uploadedPhotoUrl = directUrl;
-                    st.innerText = "ImgBB-তে আপলোড সফল! লিংক ডেটাবেসে সেভ হবে।";
-                    updateChecklist();
-                } else {
-                    st.style.color = "#dc2626";
-                    st.innerText = "ছবি আপলোড ব্যর্থ: " + (data?.error?.message || "আবার চেষ্টা করুন");
+                let url = "";
+                try {
+                    url = await uploadToImgBB(prepared.base64Data);
+                } catch {
+                    url = await uploadToImgBB(file);
                 }
-            } catch {
+
+                uploadedPhotoUrl = url;
+                st.style.color = "#15803d";
+                st.innerText = "ImgBB-তে আপলোড সফল! লিংক ডেটাবেসে সেভ হবে।";
+                updateChecklist();
+            } catch (err) {
                 st.style.color = "#dc2626";
-                st.innerText = "নেটওয়ার্ক ত্রুটি! ইন্টারনেট সংযোগ চেক করুন।";
+                st.innerText = "ছবি আপলোড ব্যর্থ: " + (err?.message || "আবার চেষ্টা করুন");
+            } finally {
+                isUploadingPhoto = false;
+                if (submitBtn) submitBtn.disabled = false;
             }
         };
 
@@ -1040,6 +1165,16 @@
 
         window.handleSignupSubmit = async function(e) {
             e.preventDefault();
+            if (isUploadingPhoto) {
+                alert("ছবি আপলোড চলছে, দয়া করে ২-৩ সেকেন্ড অপেক্ষা করুন।");
+                return;
+            }
+
+            const photoInput = document.getElementById("signupPhotoInput");
+            if (!uploadedPhotoUrl && photoInput?.files?.[0]) {
+                await window.handlePhotoUpload({ target: photoInput });
+            }
+
             const email = document.getElementById("fEmail").value.trim();
             const key = emailToKey(email);
 
@@ -1071,18 +1206,22 @@
                 messages: []
             };
 
-            const putRes = await fetch(`${DB_URL}/users/${key}.json`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
+            try {
+                const putRes = await fetch(`${DB_URL}/users/${key}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
 
-            if (!putRes.ok) {
-                alert("Firebase ডেটাবেসে সংরক্ষণ করা যায়নি। ডেটাবেস Rules চেক করুন।");
-                return;
+                if (!putRes.ok) {
+                    alert("Firebase ডেটাবেসে সংরক্ষণ করা যায়নি। ডেটাবেস Rules চেক করুন।");
+                    return;
+                }
+
+                await loadUserDashboard(key, payload);
+            } catch {
+                alert("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
             }
-
-            await loadUserDashboard(key, payload);
         };
 
         window.handleLoginSubmit = async function(e) {
@@ -1121,13 +1260,38 @@
             await loadUserDashboard(foundKey, foundUser);
         };
 
-        async function loadUserDashboard(key, fallbackObj = null) {
+        async function populateUserRecipientSelect(allUsersObj, currentKey) {
+            const sel = document.getElementById("uMsgRecipientSelect");
+            if (!sel) return;
+            const prevVal = sel.value;
+            let html = `<option value="__ADMIN__">অ্যাডমিন / ম্যাচ টিম</option>`;
+            Object.entries(allUsersObj || {}).forEach(([k, u]) => {
+                if (k !== currentKey) {
+                    html += `<option value="${k}">${safe(u.name)} (${safe(u.profession)})</option>`;
+                }
+            });
+            sel.innerHTML = html;
+            if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+                sel.value = prevVal;
+            }
+        }
+
+        async function loadUserDashboard(key, fallbackObj = null, targetTab = null) {
             activeUserKey = key;
-            const res = await fetch(`${DB_URL}/users/${key}.json`);
-            const fetched = await res.json();
+            const [userRes, allUsersRes] = await Promise.all([
+                fetch(`${DB_URL}/users/${key}.json`),
+                fetch(`${DB_URL}/users.json`)
+            ]);
+            const fetched = await userRes.json();
+            const allUsers = (await allUsersRes.json()) || {};
             const u = fetched || fallbackObj;
             if (!u) return;
+
+            u.matches = normalizeArray(u.matches);
+            u.messages = normalizeArray(u.messages);
             activeUserObj = u;
+
+            await populateUserRecipientSelect(allUsers, key);
 
             const fullName = safe(u.name, "সদস্য");
             document.getElementById("uSideName").innerText = fullName;
@@ -1192,8 +1356,16 @@
             document.getElementById("ePhone").value = safe(u.phone, "");
             document.getElementById("eAbout").value = safe(u.about, "");
 
-            const matches = Array.isArray(u.matches) ? u.matches : [];
-            const msgs = Array.isArray(u.messages) ? u.messages : [];
+            const matches = u.matches;
+            const msgs = u.messages;
+
+            const activeTabToShow = targetTab || currentUserTab || "uTabDashboard";
+            if (activeTabToShow === "uTabMessages") {
+                msgs.forEach(m => {
+                    if (m) m.unread = false;
+                });
+            }
+
             const unreadMsgsCount = msgs.filter(m => m && m.unread === true).length;
 
             setBadgeCount("uTopMsgBadge", unreadMsgsCount);
@@ -1206,62 +1378,60 @@
 
             document.getElementById("uMatchesContainer").innerHTML = matches.length
                 ? matches.map(m => `
-                    <div style="background:#f7fcf8; border:1px solid var(--border-soft); border-radius:12px; padding:14px; margin-bottom:10px;">
-                        <strong style="color:var(--forest-dark); font-size:16px;">${safe(m.name)}</strong>
-                        <div style="font-size:13.5px; margin:3px 0;">${safe(m.info)}</div>
-                        <small style="color:var(--text-muted);">${safe(m.location)}</small>
+                    <div style="background:#f7fcf8; border:1px solid var(--border-soft); border-radius:12px; padding:14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            ${m.photoUrl ? `<img src="${m.photoUrl}" alt="match" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--forest-main);">` : `<span class="mini-user-pic" style="width:52px; height:52px; font-size:20px;"><i class="fa-solid fa-user"></i></span>`}
+                            <div>
+                                <strong style="color:var(--forest-dark); font-size:16px;">${safe(m.name)}</strong>
+                                <div style="font-size:13.5px; margin:2px 0;">${safe(m.info)}</div>
+                                <small style="color:var(--text-muted);">${safe(m.location)}</small>
+                            </div>
+                        </div>
+                        ${m.partnerKey ? `<button type="button" class="btn-blue" onclick="startChatWithUser('${m.partnerKey}')"><i class="fa-solid fa-comment-dots"></i> মেসেজ করুন</button>` : ""}
                     </div>`).join("")
                 : `<p>এখনো কোনো ম্যাচ প্রস্তাব আসেনি।</p>`;
 
-            document.getElementById("uMessagesContainer").innerHTML = msgs.length
-                ? msgs.map(m => `
-                    <div style="background:${m.unread ? '#ecfdf5' : '#f9fafb'}; border:1px solid var(--border-soft); border-radius:12px; padding:12px; margin-bottom:8px;">
-                        <strong>${safe(m.sender)}:</strong> ${safe(m.text)}
-                        <small style="float:right; color:var(--text-muted);">${safe(m.time, "")}</small>
-                    </div>`).join("")
-                : `<p>কোনো বার্তা নেই।</p>`;
+            renderUserMessagesList(msgs);
 
-            switchUserTab("uTabDashboard");
+            switchUserTab(activeTabToShow);
             navigateTo("/dashboard");
         }
 
-        window.openUserMessagesTab = async function() {
-            switchUserTab("uTabMessages");
-            if (!activeUserKey || !activeUserObj) return;
-            const msgs = Array.isArray(activeUserObj.messages) ? activeUserObj.messages : [];
-            let changed = false;
-            msgs.forEach(m => {
-                if (m.unread) {
-                    m.unread = false;
-                    changed = true;
-                }
-            });
-            if (changed) {
-                await fetch(`${DB_URL}/users/${activeUserKey}.json`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(activeUserObj)
-                });
-                setBadgeCount("uTopMsgBadge", 0);
-                setBadgeCount("uSideMsgBadge", 0);
-                setBadgeCount("uBellBadge", 0);
+        function renderUserMessagesList(msgs) {
+            const container = document.getElementById("uMessagesContainer");
+            if (!container) return;
+            if (!msgs.length) {
+                container.innerHTML = `<p>কোনো বার্তা নেই।</p>`;
+                return;
             }
+            container.innerHTML = msgs.map((m, idx) => `
+                <div class="msg-row-card ${m.unread ? 'unread-msg' : ''}">
+                    <div style="flex:1;">
+                        <strong>${safe(m.sender)}:</strong> <span>${safe(m.text)}</span>
+                        <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">${safe(m.time, "")}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        ${m.senderKey && m.senderKey !== activeUserKey ? `<button type="button" class="btn-blue" onclick="startChatWithUser('${m.senderKey}')"><i class="fa-solid fa-reply"></i> রিপ্লাই</button>` : ""}
+                        <button type="button" class="btn-red" onclick="deleteUserMessage(${idx})" title="বার্তা ডিলিট করুন"><i class="fa-solid fa-trash"></i> ডিলিট</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.startChatWithUser = function(targetKey) {
+            const sel = document.getElementById("uMsgRecipientSelect");
+            if (sel && [...sel.options].some(o => o.value === targetKey)) {
+                sel.value = targetKey;
+            }
+            openUserMessagesTab();
+            document.getElementById("uReplyInput")?.focus();
         };
 
-        window.userSendReplyToAdmin = async function(e) {
-            e.preventDefault();
+        window.deleteUserMessage = async function(msgIndex) {
             if (!activeUserKey || !activeUserObj) return;
-            const text = document.getElementById("uReplyInput").value.trim();
-            if (!text) return;
-
-            activeUserObj.messages = Array.isArray(activeUserObj.messages) ? activeUserObj.messages : [];
-            activeUserObj.messages.unshift({
-                sender: safe(activeUserObj.name, "ইউজার"),
-                text,
-                fromClient: true,
-                unreadByAdmin: true,
-                time: "এইমাত্র"
-            });
+            if (!confirm("আপনি কি এই বার্তাটি ডিলিট করতে চান?")) return;
+            activeUserObj.messages = normalizeArray(activeUserObj.messages);
+            activeUserObj.messages.splice(msgIndex, 1);
 
             await fetch(`${DB_URL}/users/${activeUserKey}.json`, {
                 method: "PUT",
@@ -1269,10 +1439,105 @@
                 body: JSON.stringify(activeUserObj)
             });
 
-            e.target.reset();
+            await loadUserDashboard(activeUserKey, activeUserObj, "uTabMessages");
+        };
+
+        window.openUserMessagesTab = async function() {
+            switchUserTab("uTabMessages");
+            if (!activeUserKey || !activeUserObj) return;
+            activeUserObj.messages = normalizeArray(activeUserObj.messages);
+            let changed = false;
+            activeUserObj.messages.forEach(m => {
+                if (m && m.unread === true) {
+                    m.unread = false;
+                    changed = true;
+                }
+            });
+            setBadgeCount("uTopMsgBadge", 0);
+            setBadgeCount("uSideMsgBadge", 0);
+            setBadgeCount("uBellBadge", 0);
+            renderUserMessagesList(activeUserObj.messages);
+
+            if (changed) {
+                await fetch(`${DB_URL}/users/${activeUserKey}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(activeUserObj)
+                });
+            }
+        };
+
+        window.userSendMessage = async function(e) {
+            e.preventDefault();
+            if (!activeUserKey || !activeUserObj) return;
+            const recipientVal = document.getElementById("uMsgRecipientSelect").value;
+            const text = document.getElementById("uReplyInput").value.trim();
+            if (!text) return;
+
+            const senderName = safe(activeUserObj.name, "ইউজার");
+            const timeNow = formatNowTime();
+
+            activeUserObj.messages = normalizeArray(activeUserObj.messages);
+
+            if (recipientVal === "__ADMIN__") {
+                activeUserObj.messages.unshift({
+                    sender: `${senderName} (আপনি → অ্যাডমিন)`,
+                    senderKey: activeUserKey,
+                    text,
+                    fromClient: true,
+                    unreadByAdmin: true,
+                    unread: false,
+                    time: timeNow
+                });
+
+                await fetch(`${DB_URL}/users/${activeUserKey}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(activeUserObj)
+                });
+            } else {
+                const targetRes = await fetch(`${DB_URL}/users/${recipientVal}.json`);
+                const targetUser = await targetRes.json();
+                if (!targetUser) {
+                    alert("প্রাপক ইউজারকে খুঁজে পাওয়া যায়নি!");
+                    return;
+                }
+                targetUser.messages = normalizeArray(targetUser.messages);
+                targetUser.messages.unshift({
+                    sender: senderName,
+                    senderKey: activeUserKey,
+                    text,
+                    fromPeerUser: true,
+                    unread: true,
+                    time: timeNow
+                });
+
+                activeUserObj.messages.unshift({
+                    sender: `আপনি → ${safe(targetUser.name)}`,
+                    senderKey: activeUserKey,
+                    recipientKey: recipientVal,
+                    text,
+                    unread: false,
+                    time: timeNow
+                });
+
+                await Promise.all([
+                    fetch(`${DB_URL}/users/${recipientVal}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(targetUser)
+                    }),
+                    fetch(`${DB_URL}/users/${activeUserKey}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(activeUserObj)
+                    })
+                ]);
+            }
+
+            document.getElementById("uReplyInput").value = "";
             alert("আপনার বার্তা পাঠানো হয়েছে!");
-            await loadUserDashboard(activeUserKey, activeUserObj);
-            openUserMessagesTab();
+            await loadUserDashboard(activeUserKey, activeUserObj, "uTabMessages");
         };
 
         window.saveUserProfileEdits = async function(e) {
@@ -1317,6 +1582,7 @@
         };
 
         window.switchUserTab = function(tabId) {
+            currentUserTab = tabId;
             document.querySelectorAll(".u-tab-section").forEach(t => t.classList.remove("active-tab"));
             document.getElementById(tabId)?.classList.add("active-tab");
             document.querySelectorAll(".u-side-btn, .u-nav-btn").forEach(btn => {
@@ -1337,6 +1603,47 @@
                 alert("ভুল পাসকোড!");
                 window.location.hash = "#/home";
             }
+        };
+
+        function buildMatchCardDataFromUser(userObj, partnerKey, extraNote = "") {
+            const infoParts = [
+                userObj.age ? `বয়স: ${userObj.age}` : "",
+                userObj.gender ? `লিঙ্গ: ${userObj.gender}` : "",
+                userObj.education ? `শিক্ষা: ${userObj.education}` : "",
+                userObj.profession ? `পেশা: ${userObj.profession}` : "",
+                userObj.income ? `আয়: ${userObj.income}` : "",
+                userObj.height ? `উচ্চতা: ${userObj.height}` : "",
+                userObj.blood ? `রক্ত: ${userObj.blood}` : ""
+            ].filter(Boolean).join(" • ");
+
+            const locParts = [
+                userObj.address ? `ঠিকানা: ${userObj.address}` : "",
+                userObj.phone ? `ফোন: ${userObj.phone}` : "",
+                userObj.familyStatus ? `পরিবার: ${userObj.familyStatus} (${safe(userObj.familyType, "")})` : "",
+                extraNote ? `নোট: ${extraNote}` : ""
+            ].filter(Boolean).join(" | ");
+
+            return {
+                partnerKey,
+                name: safe(userObj.name),
+                info: infoParts || "-",
+                location: locParts || "-",
+                photoUrl: userObj.photoUrl || ""
+            };
+        }
+
+        window.renderMatchPairPreview = function() {
+            const k1 = document.getElementById("matchUserOneSelect")?.value;
+            const k2 = document.getElementById("matchUserTwoSelect")?.value;
+            const u1 = allClientsCache[k1];
+            const u2 = allClientsCache[k2];
+
+            document.getElementById("matchUserOnePreview").innerHTML = u1
+                ? `<strong>${safe(u1.name)}</strong> (${safe(u1.age)} বছর, ${safe(u1.profession)})<br><small>ঠিকানা: ${safe(u1.address)} | ফোন: ${safe(u1.phone)}</small>`
+                : "-";
+            document.getElementById("matchUserTwoPreview").innerHTML = u2
+                ? `<strong>${safe(u2.name)}</strong> (${safe(u2.age)} বছর, ${safe(u2.profession)})<br><small>ঠিকানা: ${safe(u2.address)} | ফোন: ${safe(u2.phone)}</small>`
+                : "-";
         };
 
         async function refreshAdminDashboard() {
@@ -1364,30 +1671,55 @@
             let unreadClientMsgs = 0;
             let incomingHtml = "";
 
-            const matchSel = document.getElementById("matchTargetSelect");
+            const u1Sel = document.getElementById("matchUserOneSelect");
+            const u2Sel = document.getElementById("matchUserTwoSelect");
             const msgSel = document.getElementById("msgTargetSelect");
-            matchSel.innerHTML = "";
+
+            const prevU1 = u1Sel.value;
+            const prevU2 = u2Sel.value;
+            const prevMsg = msgSel.value;
+
+            u1Sel.innerHTML = "";
+            u2Sel.innerHTML = "";
             msgSel.innerHTML = "";
 
             entries.forEach(([k, u]) => {
-                const mList = Array.isArray(u.matches) ? u.matches : [];
-                const msgList = Array.isArray(u.messages) ? u.messages : [];
+                const mList = normalizeArray(u.matches);
+                const msgList = normalizeArray(u.messages);
                 totalMatches += mList.length;
                 totalMsgs += msgList.length;
 
-                msgList.forEach(m => {
+                msgList.forEach((m, msgIdx) => {
                     if (m.fromClient) {
                         if (m.unreadByAdmin) unreadClientMsgs++;
-                        incomingHtml += `<div style="background:#f7fcf8; border:1px solid var(--border-soft); padding:10px 14px; border-radius:10px; margin-bottom:8px;">
-                            <strong>${safe(u.name)} (${safe(u.phone)}):</strong> ${safe(m.text)}
-                            <small style="float:right; color:var(--text-muted);">${safe(m.time, "")}</small>
+                        incomingHtml += `<div class="msg-row-card ${m.unreadByAdmin ? 'unread-msg' : ''}">
+                            <div style="flex:1;">
+                                <strong>${safe(u.name)} (${safe(u.phone)}):</strong> <span>${safe(m.text)}</span>
+                                <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">${safe(m.time, "")}</div>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                <button type="button" class="btn-blue" onclick="quickMsgClient('${k}')"><i class="fa-solid fa-reply"></i> রিপ্লাই</button>
+                                <button type="button" class="btn-red" onclick="adminDeleteClientMessage('${k}', ${msgIdx})" title="বার্তা ডিলিট করুন"><i class="fa-solid fa-trash"></i> ডিলিট</button>
+                            </div>
                         </div>`;
                     }
                 });
 
-                matchSel.innerHTML += `<option value="${k}">${safe(u.name)} (${safe(u.phone)})</option>`;
-                msgSel.innerHTML += `<option value="${k}">${safe(u.name)} (${safe(u.phone)})</option>`;
+                const optHtml = `<option value="${k}">${safe(u.name)} (${safe(u.phone)})</option>`;
+                u1Sel.innerHTML += optHtml;
+                u2Sel.innerHTML += optHtml;
+                msgSel.innerHTML += optHtml;
             });
+
+            if (prevU1 && [...u1Sel.options].some(o => o.value === prevU1)) u1Sel.value = prevU1;
+            if (prevU2 && [...u2Sel.options].some(o => o.value === prevU2)) {
+                u2Sel.value = prevU2;
+            } else if (u2Sel.options.length > 1) {
+                u2Sel.selectedIndex = 1;
+            }
+            if (prevMsg && [...msgSel.options].some(o => o.value === prevMsg)) msgSel.value = prevMsg;
+
+            renderMatchPairPreview();
 
             document.getElementById("kpiTotalClients").innerText = entries.length;
             document.getElementById("kpiVerifiedClients").innerText = entries.length;
@@ -1401,6 +1733,52 @@
             renderAdminClientRows(entries);
             if (entries.length > 0) inspectClientInAdmin(entries[0][0]);
         }
+
+        window.openAdminMessagesTab = async function() {
+            switchAdminTab("aTabSendMsg");
+            let hadUnread = false;
+            for (const [k, u] of Object.entries(allClientsCache)) {
+                const msgs = normalizeArray(u.messages);
+                let userChanged = false;
+                msgs.forEach(m => {
+                    if (m.fromClient && m.unreadByAdmin) {
+                        m.unreadByAdmin = false;
+                        userChanged = true;
+                        hadUnread = true;
+                    }
+                });
+                if (userChanged) {
+                    u.messages = msgs;
+                    await fetch(`${DB_URL}/users/${k}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(u)
+                    });
+                }
+            }
+            if (hadUnread) {
+                await refreshAdminDashboard();
+                switchAdminTab("aTabSendMsg");
+            }
+        };
+
+        window.adminDeleteClientMessage = async function(clientKey, msgIndex) {
+            if (!confirm("আপনি কি এই বার্তাটি ডিলিট করতে চান?")) return;
+            const res = await fetch(`${DB_URL}/users/${clientKey}.json`);
+            const u = await res.json();
+            if (!u) return;
+            u.messages = normalizeArray(u.messages);
+            u.messages.splice(msgIndex, 1);
+
+            await fetch(`${DB_URL}/users/${clientKey}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(u)
+            });
+
+            await refreshAdminDashboard();
+            switchAdminTab("aTabSendMsg");
+        };
 
         function renderAdminClientRows(entries) {
             const tbody = document.getElementById("adminClientTableBody");
@@ -1470,38 +1848,76 @@
             await refreshAdminDashboard();
         };
 
-        window.adminSendMatchToClient = async function(e) {
+        // দুইজন ইউজার সিলেক্ট করে পরস্পরের ডেটা পাঠানো
+        window.adminPairMatchUsers = async function(e) {
             e.preventDefault();
-            const key = document.getElementById("matchTargetSelect").value;
-            const res = await fetch(`${DB_URL}/users/${key}.json`);
-            const u = await res.json();
-            if (!u) return;
+            const k1 = document.getElementById("matchUserOneSelect").value;
+            const k2 = document.getElementById("matchUserTwoSelect").value;
+            const note = document.getElementById("matchPairNote").value.trim();
 
-            u.matches = Array.isArray(u.matches) ? u.matches : [];
-            u.messages = Array.isArray(u.messages) ? u.messages : [];
+            if (!k1 || !k2) {
+                alert("দয়া করে দুইজন ইউজার নির্বাচন করুন।");
+                return;
+            }
+            if (k1 === k2) {
+                alert("একই ইউজারকে দুইবার নির্বাচন করা যাবে না! আলাদা দুইজন ইউজার সিলেক্ট করুন।");
+                return;
+            }
 
-            const candName = document.getElementById("matchCandName").value.trim();
-            u.matches.unshift({
-                name: candName,
-                info: document.getElementById("matchCandInfo").value.trim(),
-                location: document.getElementById("matchCandLocation").value.trim()
-            });
-            u.messages.unshift({
+            const [res1, res2] = await Promise.all([
+                fetch(`${DB_URL}/users/${k1}.json`),
+                fetch(`${DB_URL}/users/${k2}.json`)
+            ]);
+            const u1 = await res1.json();
+            const u2 = await res2.json();
+
+            if (!u1 || !u2) {
+                alert("নির্বাচিত ইউজারদের তথ্য পাওয়া যায়নি!");
+                return;
+            }
+
+            u1.matches = normalizeArray(u1.matches);
+            u2.matches = normalizeArray(u2.matches);
+            u1.messages = normalizeArray(u1.messages);
+            u2.messages = normalizeArray(u2.messages);
+
+            const u2CardForU1 = buildMatchCardDataFromUser(u2, k2, note);
+            const u1CardForU2 = buildMatchCardDataFromUser(u1, k1, note);
+
+            u1.matches.unshift(u2CardForU1);
+            u2.matches.unshift(u1CardForU2);
+
+            const timeNow = formatNowTime();
+            u1.messages.unshift({
                 sender: "Nayan Matchmaking টিম",
-                text: `আপনার সাথে মানানসই নতুন ম্যাচ (${candName}) যুক্ত করা হয়েছে।`,
+                text: `আপনার সাথে মানানসই নতুন ম্যাচ (${safe(u2.name)})-এর তথ্য যুক্ত করা হয়েছে।`,
                 unread: true,
-                time: "এইমাত্র"
+                time: timeNow
+            });
+            u2.messages.unshift({
+                sender: "Nayan Matchmaking টিম",
+                text: `আপনার সাথে মানানসই নতুন ম্যাচ (${safe(u1.name)})-এর তথ্য যুক্ত করা হয়েছে।`,
+                unread: true,
+                time: timeNow
             });
 
-            await fetch(`${DB_URL}/users/${key}.json`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(u)
-            });
+            await Promise.all([
+                fetch(`${DB_URL}/users/${k1}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(u1)
+                }),
+                fetch(`${DB_URL}/users/${k2}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(u2)
+                })
+            ]);
 
-            e.target.reset();
-            alert("ম্যাচ প্রস্তাব ও নোটিফিকেশন ক্লায়েন্টের অ্যাকাউন্টে পাঠানো হয়েছে!");
+            document.getElementById("matchPairNote").value = "";
+            alert(`${safe(u1.name)} এবং ${safe(u2.name)} — উভয়ের কাছে পরস্পরের তথ্য পাঠানো হয়েছে!`);
             await refreshAdminDashboard();
+            switchAdminTab("aTabSendMatch");
         };
 
         window.adminSendMessageToClient = async function(e) {
@@ -1511,12 +1927,12 @@
             const u = await res.json();
             if (!u) return;
 
-            u.messages = Array.isArray(u.messages) ? u.messages : [];
+            u.messages = normalizeArray(u.messages);
             u.messages.unshift({
                 sender: document.getElementById("msgSubjectInput").value.trim(),
                 text: document.getElementById("msgBodyInput").value.trim(),
                 unread: true,
-                time: "এইমাত্র"
+                time: formatNowTime()
             });
 
             await fetch(`${DB_URL}/users/${key}.json`, {
@@ -1525,21 +1941,23 @@
                 body: JSON.stringify(u)
             });
 
-            e.target.reset();
+            document.getElementById("msgBodyInput").value = "";
             alert("বার্তা ক্লায়েন্টের ইনবক্সে পাঠানো হয়েছে!");
             await refreshAdminDashboard();
+            switchAdminTab("aTabSendMsg");
         };
 
         window.adminBroadcastMessage = async function(e) {
             e.preventDefault();
             const text = document.getElementById("broadcastText").value.trim();
+            const timeNow = formatNowTime();
             for (const [k, u] of Object.entries(allClientsCache)) {
-                u.messages = Array.isArray(u.messages) ? u.messages : [];
+                u.messages = normalizeArray(u.messages);
                 u.messages.unshift({
                     sender: "সুপার অ্যাডমিন (ঘোষণা)",
                     text,
                     unread: true,
-                    time: "এইমাত্র"
+                    time: timeNow
                 });
                 await fetch(`${DB_URL}/users/${k}.json`, {
                     method: "PUT",
@@ -1550,6 +1968,7 @@
             e.target.reset();
             alert("সকল ক্লায়েন্টকে একসাথে বার্তা পাঠানো হয়েছে!");
             await refreshAdminDashboard();
+            switchAdminTab("aTabBroadcast");
         };
 
         window.saveAdminOwnProfile = async function(e) {
