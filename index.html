@@ -430,15 +430,15 @@
         <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:24px 16px;">
             <div class="white-card" style="width:100%; max-width:430px; border-top:6px solid var(--forest-main);">
                 <h2 style="margin:0 0 6px 0; color:var(--forest-dark);"><i class="fa-solid fa-key"></i> ইউজার লগইন</h2>
-                <p style="margin:0 0 16px 0; font-size:13.5px; color:var(--text-muted);">নিবন্ধিত ইমেইল বা ফোন নম্বর এবং পিন দিন (ডিভাইস লক সক্রিয়)।</p>
+                <p style="margin:0 0 16px 0; font-size:13.5px; color:var(--text-muted);">অ্যাকাউন্ট খোলার সময় দেওয়া ফোন নম্বর বা জিমেইল/ইমেইল এবং পিন দিয়ে যেকোনো ডিভাইস থেকে লগইন করুন।</p>
                 <form onsubmit="handleLoginSubmit(event)">
                     <div class="form-group" style="margin-bottom:12px;">
-                        <label>ইমেইল বা ফোন নম্বর *</label>
-                        <input type="text" id="loginIdInput" required>
+                        <label>জিমেইল/ইমেইল বা ফোন নম্বর *</label>
+                        <input type="text" id="loginIdInput" placeholder="যেমন: example@gmail.com বা 017XXXXXXXX" required>
                     </div>
                     <div class="form-group" style="margin-bottom:16px;">
                         <label>লগইন পিন *</label>
-                        <input type="password" id="loginPinInput" maxlength="6" required>
+                        <input type="password" id="loginPinInput" maxlength="10" required>
                     </div>
                     <button type="submit" class="btn-green" style="width:100%; justify-content:center; padding:11px;">
                         <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
@@ -492,7 +492,7 @@
                     </label>
 
                     <div class="form-grid-2">
-                        <div class="form-group"><label>ইমেইল *</label><input type="email" id="fEmail" oninput="updateChecklist()" required></div>
+                        <div class="form-group"><label>ইমেইল / জিমেইল *</label><input type="email" id="fEmail" oninput="updateChecklist()" required></div>
                         <div class="form-group"><label>লগইন পিন (4-6 digit) *</label><input type="password" id="fPin" maxlength="6" oninput="updateChecklist()" required></div>
                         <div class="form-group"><label>পুরো নাম *</label><input type="text" id="fName" oninput="updateChecklist()" required></div>
                         <div class="form-group"><label>পেশা *</label><input type="text" id="fProfession" oninput="updateChecklist()" required></div>
@@ -856,7 +856,6 @@
                         </div>
                     </div>
 
-                    <!-- ম্যাচ ম্যানেজমেন্ট: দুইজন ইউজার সিলেক্ট করে পরস্পরের ডেটা পাঠানো -->
                     <div id="aTabSendMatch" class="a-tab-view">
                         <div class="white-card">
                             <div class="green-pill-header"><i class="fa-solid fa-heart"></i> ম্যাচ মেকিং — দুইজন ইউজার সিলেক্ট করে পরস্পরের তথ্য পাঠান</div>
@@ -1150,17 +1149,12 @@
             }
         };
 
-        function getDeviceId() {
-            let id = localStorage.getItem("nayan_device_token");
-            if (!id) {
-                id = "DEV-" + crypto.randomUUID();
-                localStorage.setItem("nayan_device_token", id);
-            }
-            return id;
+        function emailToKey(email) {
+            return email.toLowerCase().trim().replace(/[^a-z0-9]/g, "_");
         }
 
-        function emailToKey(email) {
-            return email.toLowerCase().replace(/[^a-z0-9]/g, "_");
+        function normalizeContactValue(val) {
+            return String(val || "").trim().toLowerCase();
         }
 
         window.handleSignupSubmit = async function(e) {
@@ -1176,12 +1170,13 @@
             }
 
             const email = document.getElementById("fEmail").value.trim();
+            const phone = document.getElementById("fPhone").value.trim();
+            const pin = document.getElementById("fPin").value.trim();
             const key = emailToKey(email);
 
             const payload = {
                 email,
-                pin: document.getElementById("fPin").value.trim(),
-                deviceId: getDeviceId(),
+                pin,
                 photoUrl: uploadedPhotoUrl || "",
                 name: document.getElementById("fName").value.trim(),
                 profession: document.getElementById("fProfession").value.trim(),
@@ -1200,7 +1195,7 @@
                 prevMarriage: document.getElementById("fPrevMarriage").value,
                 marriageNote: document.getElementById("fMarriageNote").value.trim(),
                 address: document.getElementById("fAddress").value.trim(),
-                phone: document.getElementById("fPhone").value.trim(),
+                phone,
                 about: document.getElementById("fAbout").value.trim(),
                 matches: [],
                 messages: []
@@ -1224,40 +1219,43 @@
             }
         };
 
+        // যেকোনো ডিভাইস থেকে ইমেইল/জিমেইল বা ফোন নম্বর এবং পিন দিয়ে লগইন
         window.handleLoginSubmit = async function(e) {
             e.preventDefault();
-            const idVal = document.getElementById("loginIdInput").value.trim();
+            const idVal = normalizeContactValue(document.getElementById("loginIdInput").value);
             const pinVal = document.getElementById("loginPinInput").value.trim();
-            const myDev = getDeviceId();
 
-            const res = await fetch(`${DB_URL}/users.json`);
-            const users = await res.json();
-            if (!users) {
-                alert("কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
-                return;
-            }
-
-            let foundKey = null;
-            let foundUser = null;
-            for (const [k, u] of Object.entries(users)) {
-                if ((u.email === idVal || u.phone === idVal) && String(u.pin) === pinVal) {
-                    foundKey = k;
-                    foundUser = u;
-                    break;
+            try {
+                const res = await fetch(`${DB_URL}/users.json`);
+                const users = await res.json();
+                if (!users) {
+                    alert("কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
+                    return;
                 }
-            }
 
-            if (!foundUser) {
-                alert("ইমেইল/ফোন অথবা পিন সঠিক নয়!");
-                return;
-            }
+                let foundKey = null;
+                let foundUser = null;
+                for (const [k, u] of Object.entries(users)) {
+                    const userEmail = normalizeContactValue(u.email);
+                    const userPhone = normalizeContactValue(u.phone);
+                    const userPin = String(u.pin || "").trim();
 
-            if (foundUser.deviceId && foundUser.deviceId !== myDev) {
-                alert("নিরাপত্তার কারণে এই পিন দিয়ে অন্য কোনো ফোন বা ডিভাইস থেকে লগইন করা যাবে না!");
-                return;
-            }
+                    if ((userEmail === idVal || userPhone === idVal) && userPin === pinVal) {
+                        foundKey = k;
+                        foundUser = u;
+                        break;
+                    }
+                }
 
-            await loadUserDashboard(foundKey, foundUser);
+                if (!foundUser) {
+                    alert("জিমেইল/ইমেইল বা ফোন নম্বর অথবা পিন সঠিক নয়!");
+                    return;
+                }
+
+                await loadUserDashboard(foundKey, foundUser);
+            } catch {
+                alert("লগইন করতে নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+            }
         };
 
         async function populateUserRecipientSelect(allUsersObj, currentKey) {
@@ -1340,7 +1338,7 @@
                 <strong>শিক্ষা:</strong> ${safe(u.education)} | <strong>মাসিক আয়:</strong> ${safe(u.income)} | <strong>উচ্চতা:</strong> ${safe(u.height)}<br>
                 <strong>বাবা:</strong> ${safe(u.father)} | <strong>মা:</strong> ${safe(u.mother)} | <strong>ভাই:</strong> ${safe(u.brothers, "0")} জন, <strong>বোন:</strong> ${safe(u.sisters, "0")} জন<br>
                 <strong>আগে বিবাহ:</strong> ${safe(u.prevMarriage)} (${safe(u.marriageNote)})<br>
-                <strong>ঠিকানা:</strong> ${safe(u.address)} | <strong>ফোন:</strong> ${safe(u.phone)}<br>
+                <strong>ঠিকানা:</strong> ${safe(u.address)} | <strong>ফোন:</strong> ${safe(u.phone)} | <strong>ইমেইল:</strong> ${safe(u.email)}<br>
                 <strong>আমার সম্পর্কে:</strong> ${safe(u.about)}
             `;
 
@@ -1848,7 +1846,6 @@
             await refreshAdminDashboard();
         };
 
-        // দুইজন ইউজার সিলেক্ট করে পরস্পরের ডেটা পাঠানো
         window.adminPairMatchUsers = async function(e) {
             e.preventDefault();
             const k1 = document.getElementById("matchUserOneSelect").value;
